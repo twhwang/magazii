@@ -1,6 +1,15 @@
-# 데이터 계약 (v0.1)
+# 데이터 계약 (v0.2)
 
 모든 화면과 위젯은 `data/*.json`만 읽는다. 수집·회원·디자인 작업은 이 형식을 바꾸지 않고 붙는다. 형식을 바꿔야 하면 먼저 이 문서를 고치고 Claude의 검토를 받는다. 모든 JSON은 UTF-8, 날짜는 `YYYY-MM-DD`.
+
+## 지역·진료과목 축 (v0.2, 설계 방향)
+서면은 첫 번째 지역일 뿐이다. 데이터는 ‘판’(지역 × 진료과목) 단위로 나눈다.
+- 판 식별자: `<지역>-<진료과목>` 예) `busan-seomyeon-derm`(현재 기본 판).
+- 판별 데이터는 `data/boards/<판>/` 아래에 둔다: `clinics.json` `monthly.json` `new.json` `changes.json` `auto.json` `articles.json` `snap/state.json`. 공통 기사(제도·트렌드)는 `data/shared/changes.json`, `data/shared/articles.json`.
+- 판 설정 파일 `data/boards/<판>/board.json`: `id` · `name`(‘부산 서면 피부·성형’) · `region`(`{sido, sigungu, dongs[]}` 또는 도로명 범위) · `specialty`(진료과목 키워드 목록) · `sites`(추적 홈페이지 `{도메인:{who,url}}`) · `default`(true/false).
+- 화면과 위젯은 `?board=<판>`(없으면 default 판)을 받아 해당 경로의 파일을 읽는다. 공통 항목과 판별 항목을 합쳐 보여 준다.
+- **전환 규칙:** 현재의 `data/*.json`은 당분간 그대로 둔다. 전환 작업은 Claude가 한 번에 하고, 그 전까지 다른 에이전트는 경로를 바꾸지 않는다. 새 코드는 경로를 설정에서 받도록 짠다(‘서면’ 하드코딩 금지).
+- 판 활성화: 회원이 있는 판만 일일 수집 대상으로 한다.
 
 ## 원칙
 - 사실만 기록한다. 해석은 `articles.json`의 편집자 해석 구간에서만 한다.
