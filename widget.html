@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>서면 클리닉 브리프 위젯</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="서면 클리닉 브리프의 위젯 카드. 오늘의 변화, 내 의원 위치, 이번 달 개폐업을 작은 카드로 보여 주고 서비스로 연결합니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:transparent;--surface:#FCFAF5;--ink:#14213A;--muted:#566077;--line:#D9D3C4;--accent:#C4543A;--serif:'Noto Serif KR',Georgia,serif;--sans:'Noto Sans KR',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#172033;--ink:#ECE8DD;--muted:#A3ABBD;--line:#2B3550;--accent:#E27A5E;color-scheme:dark}}
+:root[data-theme="dark"]{--surface:#172033;--ink:#ECE8DD;--muted:#A3ABBD;--line:#2B3550;--accent:#E27A5E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font:400 14px/1.65 var(--sans);word-break:keep-all;margin:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+p,h3{margin:0}
+.w{border:1px solid var(--ink);border-radius:12px;padding:16px 16px 12px;background:var(--surface)}
+.k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.r{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.r:first-of-type{border-top:0}
+.num{font:900 38px/1.1 var(--serif)}
+.mut{color:var(--muted);font-size:12px}
+.more{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent);text-decoration:none}
+</style></head><body>
+<div id="w"></div>
+<script>
+(function(){
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function med(a){var b=a.slice().sort(function(x,y){return x-y}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+var card=(location.search.match(/card=(\w+)/)||[])[1]||'today';
+var href='./#'+(card==='today'?'today':card==='me'?'me':'track');
+Promise.all(['clinics','monthly','changes'].map(function(n){return fetch('data/'+n+'.json').then(function(r){return r.json()})})).then(function(r){
+ var C=r[0],M=r[1],X=r[2],h='';
+ if(card==='today'){
+  var it=X.slice().sort(function(a,b){return(b.ahead?1:0)-(a.ahead?1:0)||b.date.localeCompare(a.date)}).slice(0,3);
+  h='<p class="k">오늘의 변화 · 12월 16일</p><div style="margin-top:4px">'+it.map(function(i){return'<div class="r">'+(i.ahead?'<b style="color:var(--accent)">D-8</b> ':'')+i.title+'</div>'}).join('')+'</div><a class="more" href="'+href+'" target="_blank"><span>서비스에서 전체 보기</span><span>→</span></a>';
+ }else if(card==='me'){
+  var p=ls('me',{floor:4,area:320,example:true}),big=C.filter(function(c){return c.a>p.area}).length+1,m=med(C.map(function(c){return c.a}));
+  h='<p class="k">내 위치'+(p.example?' · 예시':'')+'</p><p class="num" style="margin-top:6px"><span style="color:var(--accent)">'+big+'</span><span style="font-size:17px"> / '+C.length+'</span></p><p class="mut">면적 순서 · '+p.floor+'층 · '+p.area+'㎡</p><p class="mut" style="margin-top:4px">같은 층 의원 '+C.filter(function(c){return c.f===p.floor}).length+'곳 · 중앙값 '+m+'㎡</p><a class="more" href="'+href+'" target="_blank"><span>내 의원 자세히</span><span>→</span></a>';
+ }else{
+  var l=M[M.length-1];
+  h='<p class="k">이번 달 서면 · '+l.m.replace('-','.')+'</p><div style="display:flex;gap:18px;margin-top:8px"><div><p class="num">+'+l.n+'</p><p class="mut">새 인허가</p></div><div><p class="num">'+l.c+'</p><p class="mut">영업 종료</p></div><div><p class="num">'+l.t+'</p><p class="mut">신고 의원</p></div></div><a class="more" href="'+href+'" target="_blank"><span>변화 추적 보기</span><span>→</span></a>';
+ }
+ document.getElementById('w').innerHTML='<div class="w">'+h+'</div>';
+}).catch(function(){document.getElementById('w').textContent='불러오지 못했습니다.'});
+})();
+</script></body></html>

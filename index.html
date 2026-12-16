@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>서면 클리닉 브리프</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="부산 서면 피부·성형 의원 원장을 위한 시장 브리프. 오늘 바뀐 것, 경쟁 의원의 홈페이지 변화, 개폐업 시계열, 내 의원의 층·면적 위치를 공공 자료로 보여 주는 웹 서비스 시제품. 매거진 형식의 읽을거리와 홈페이지에 붙이는 위젯 미리보기를 포함합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: 상단 제호 + 탭, 본문은 한 칼럼 위주, 넓은 화면에서는 본문+측면 2단 */
+:root{
+ --bg:#F5F2EA;--surface:#FCFAF5;--ink:#14213A;--muted:#566077;--line:#D9D3C4;--accent:#C4543A;--teal:#3F6F78;--sand:#E9E1CF;--inv-bg:#14213A;--inv-ink:#F5F2EA;
+ --serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1624;--surface:#172033;--ink:#ECE8DD;--muted:#A3ABBD;--line:#2B3550;--accent:#E27A5E;--teal:#7FB0B8;--sand:#1F2A42;--inv-bg:#ECE8DD;--inv-ink:#14213A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1624;--surface:#172033;--ink:#ECE8DD;--muted:#A3ABBD;--line:#2B3550;--accent:#E27A5E;--teal:#7FB0B8;--sand:#1F2A42;--inv-bg:#ECE8DD;--inv-ink:#14213A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;padding-block:0}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4{font-family:var(--serif);text-wrap:balance;color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{border-bottom:3px double var(--ink);background:var(--surface);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:12px}
+.brand{font:900 21px/1.2 var(--serif);margin-right:auto}
+.brand small{font:400 11px var(--sans);color:var(--muted);letter-spacing:.04em;margin-left:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+.tabs a{text-decoration:none;font-size:14px;padding:6px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current="page"]{border-color:var(--accent);font-weight:700}
+.kick{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent)}
+.muted{color:var(--muted)}
+.chip{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border:1px solid currentColor;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line)}
+.pad{padding:20px 22px}
+.num{font:900 40px/1.1 var(--serif)}
+.grid{display:grid;gap:20px}
+.two{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item h3{font-size:18px;line-height:1.5;font-weight:700;margin:8px 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.pick{font-size:13px;border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin-top:8px;color:var(--muted)}
+.star{margin-left:auto;background:none;border:1px solid var(--ink);padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.star[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.fchip{background:none;border:1px solid var(--ink);padding:5px 12px;font-size:13px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hero h1{font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.3;letter-spacing:-.02em}
+.dek{font:400 17px/1.85 var(--serif);max-width:34em;color:var(--ink)}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;background:var(--bg);border:1px solid var(--ink);border-radius:0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.btn{background:var(--ink);color:var(--bg);border:0;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+svg text{font-family:var(--sans)}
+.s-ink{fill:var(--ink)}.s-acc{fill:var(--accent)}.s-teal{fill:var(--teal)}.s-sand{fill:var(--sand)}.s-mut{fill:var(--muted)}
+.l-line{stroke:var(--line)}.l-ink{stroke:var(--ink)}
+.scroll{overflow-x:auto}
+.tl{text-decoration:none}.tl:hover{text-decoration:underline;text-underline-offset:4px}
+.more{margin-left:auto;font-weight:700;color:var(--accent);text-decoration:none;font-size:13px}
+.art h2{font-size:22px;line-height:1.45;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.art p{max-width:40em;margin-top:8px}.art ul{padding-left:1.2em;margin:8px 0;max-width:40em}.art li{margin:6px 0}
+.art table{margin:10px 0;max-width:46em}
+.lede{font:400 19px/1.85 var(--serif);max-width:32em;margin-top:12px}
+.watch{background:var(--sand);padding:14px 18px;margin-top:30px;max-width:46em;font-size:14px}
+.fact{border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:14px 0;max-width:42em;font-size:14px}
+.back{font-size:13px;text-decoration:none;color:var(--muted)}
+.pn{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:36px;border-top:3px double var(--ink);padding-top:16px}
+.pn a{text-decoration:none;max-width:48%;font-size:14px}.pn small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.src{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.band{background:var(--inv-bg);color:var(--inv-ink)}
+.band h2,.band h3{color:var(--inv-ink)}
+.picto{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:3px;max-width:460px}
+.picto i{display:block;aspect-ratio:1;background:var(--ink);opacity:.8}
+.picto i.on{background:var(--accent);opacity:1}
+.cols{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.cols>div{width:84px}
+.cols .stack{display:flex;flex-wrap:wrap;flex-direction:row;gap:2px;align-content:flex-end;min-height:130px}
+.cols i{display:block;width:11px;height:11px;background:var(--ink)}
+.cols .late i{background:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:700;border-top:0}
+.tick{font-variant-numeric:tabular-nums}
+footer{padding-block:36px;font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="top"><div class="wrap bar">
+<p class="brand">서면 클리닉 브리프<small>시제품 · 가칭</small></p>
+<nav class="tabs" id="tabs" aria-label="메뉴"></nav>
+</div></div>
+<main class="wrap view" id="view" style="padding-block:32px 8px"><p class="muted">불러오는 중입니다.</p></main>
+<footer class="wrap">
+<p>공개 출처에서 확인되는 변화만 다루며 ‘확인된 사실’과 ‘편집자 해석’을 구분합니다. 가격, 할인, 시술 전후 사진은 싣지 않고 병원 간 우열을 평가하지 않습니다. 공공 인허가 자료 기준 2026-12-07, 홈페이지·보도 관측 12/15~12/16. 내 의원 입력값과 즐겨찾기, 알림 설정은 이 브라우저에만 저장됩니다. 시제품이며 외부 배포 전에 법률·약관 검토가 필요합니다.</p>
+</footer>
+
+<script>
+(function(){
+var TABS=[['today','오늘'],['issue','이번 호'],['track','변화 추적'],['me','내 의원'],['archive','지난 호'],['widget','위젯']];
+var D={art:{}};
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lw(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function med(a){var b=a.slice().sort(function(x,y){return x-y}),n=b.length;if(!n)return null;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function era(y){return y<=2014?0:y<=2019?1:y<=2023?2:3}
+var ERA=['2014년 이전','2015~2019년','2020~2023년','2024~2026년'];
+var DEF={dong:'부전동',floor:4,area:320,year:2019,sub:'피부+성형',bld:'',example:true};
+
+/* ---------- 차트 ---------- */
+function barSvg(items,o){
+ o=o||{};var W=o.w||680,H=o.h||230,pad=26,top=26,base=H-58;
+ var mx=Math.max.apply(null,items.map(function(i){return i.v}))||1,n=items.length,bw=(W-pad*2)/n;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'막대 차트')+'" style="width:100%;min-width:'+(o.min||520)+'px;height:auto;display:block">';
+ s+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+base+'" y2="'+base+'" class="l-ink" stroke-width="1.5"/>';
+ items.forEach(function(it,i){
+  var h=it.v/mx*(base-top-6),x=pad+i*bw+bw*.15,w=bw*.7;
+  s+='<rect x="'+x+'" y="'+(base-h)+'" width="'+w+'" height="'+h+'" class="'+(it.cls||'s-ink')+'"/>';
+  if(it.v)s+='<text x="'+(x+w/2)+'" y="'+(base-h-5)+'" text-anchor="middle" font-size="12" font-weight="700" class="'+(it.cls||'s-ink')+'">'+it.v+'</text>';
+  s+='<text x="'+(x+w/2)+'" y="'+(base+17)+'" text-anchor="middle" font-size="11" class="s-mut">'+esc(it.l)+'</text>';
+ });
+ if(o.mark!=null&&o.mark>=0&&o.mark<n){var mx2=pad+o.mark*bw+bw/2;
+  s+='<path d="M'+mx2+' '+(base+24)+' l-7 11 h14 Z" class="s-acc"/><text x="'+mx2+'" y="'+(base+52)+'" text-anchor="middle" font-size="12" font-weight="700" class="s-acc">'+esc(o.markLabel||'내 의원')+'</text>'}
+ return s+'</svg>';
+}
+function monthSvg(rows,sel){
+ var W=720,H=250,pad=30,base=130,u=22,n=rows.length,bw=(W-pad*2)/n;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="월별 새 인허가와 영업 종료" style="width:100%;min-width:'+Math.max(560,n*22)+'px;height:auto;display:block"><line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+base+'" y2="'+base+'" class="l-ink" stroke-width="1.5"/>';
+ rows.forEach(function(r,i){
+  var x=pad+i*bw+bw*.12,w=bw*.76,cx=x+w/2,on=r.m===sel;
+  if(on)s+='<rect x="'+(x-2)+'" y="8" width="'+(w+4)+'" height="'+(H-40)+'" class="s-sand"/>';
+  if(r.n){s+='<rect x="'+x+'" y="'+(base-r.n*u)+'" width="'+w+'" height="'+r.n*u+'" class="s-acc"/><text x="'+cx+'" y="'+(base-r.n*u-4)+'" text-anchor="middle" font-size="11" font-weight="700" class="s-acc">'+r.n+'</text>'}
+  if(r.c){s+='<rect x="'+x+'" y="'+base+'" width="'+w+'" height="'+r.c*u+'" class="s-ink"/><text x="'+cx+'" y="'+(base+r.c*u+13)+'" text-anchor="middle" font-size="11" font-weight="700" class="s-ink">'+r.c+'</text>'}
+  var lab=r.m.slice(5)==='01'||i===0?r.m.slice(2,4)+'.'+r.m.slice(5):r.m.slice(5).replace(/^0/,'');
+  if(n<=26||r.m.slice(5)==='01'||i===n-1||i%2===0)s+='<text x="'+cx+'" y="'+(H-14)+'" text-anchor="middle" font-size="10" class="s-mut">'+lab+'</text>';
+  s+='<rect data-m="'+r.m+'" x="'+(x-2)+'" y="0" width="'+(w+4)+'" height="'+H+'" fill="transparent" style="cursor:pointer"><title>'+r.m+' · 새 인허가 '+r.n+' · 영업 종료 '+r.c+'</title></rect>';
+ });
+ return s+'</svg>';
+}
+function lineSvg(rows){
+ var W=720,H=240,l=44,r=24,t=24,b=34,lo=150,hi=210,n=rows.length;
+ function X(i){return l+i/(n-1)*(W-l-r)}function Y(v){return H-b-(v-lo)/(hi-lo)*(H-t-b)}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="분기말 신고 의원 수 추이" style="width:100%;min-width:560px;height:auto;display:block">';
+ [150,170,190,210].forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="l-line"/><text x="'+(l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" class="s-mut">'+v+'</text>'});
+ var pts=rows.map(function(q,i){return X(i).toFixed(1)+','+Y(q.t).toFixed(1)}).join(' ');
+ s+='<polyline points="'+pts+'" fill="none" class="l-ink" stroke-width="2.4" stroke-linejoin="round"/>';
+ [[0,22],[Math.round(n*.42),24],[Math.round(n*.69),22],[n-1,-10]].forEach(function(p,k){var q=rows[p[0]];if(!q)return;
+  s+='<circle cx="'+X(p[0])+'" cy="'+Y(q.t)+'" r="4.5" class="'+(p[0]===n-1?'s-acc':'s-ink')+'"/><text x="'+X(p[0])+'" y="'+(Y(q.t)+p[1])+'"  text-anchor="'+(p[0]===0?'start':p[0]===n-1?'end':'middle')+'" font-size="12" font-weight="700" class="'+(p[0]===n-1?'s-acc':'s-ink')+'">'+q.m.slice(0,4)+'.'+q.m.slice(5)+' '+q.t+'곳</text>'});
+ rows.forEach(function(q,i){if(q.m.slice(5)==='06')s+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" class="s-mut">'+q.m.slice(0,4)+'</text>'});
+ return s+'</svg>';
+}
+
+/* ---------- 계산 ---------- */
+function stats(p){
+ var C=D.clinics,A=C.map(function(c){return c.a}),n=C.length;
+ var bigger=A.filter(function(a){return a>p.area}).length,rank=bigger+1;
+ var withF=C.filter(function(c){return c.f}),same=withF.filter(function(c){return c.f===p.floor}).length;
+ var lower=withF.filter(function(c){return c.f<p.floor}).length;
+ var g=[0,1,2,3].map(function(e){var m=C.filter(function(c){return era(c.y)===e});return{e:e,n:m.length,floor:med(m.filter(function(c){return c.f}).map(function(c){return c.f})),area:med(m.map(function(c){return c.a})),hi:m.filter(function(c){return c.f&&c.f>=8}).length,nf:m.filter(function(c){return c.f}).length}});
+ var bld=p.bld?C.filter(function(c){return c.b===p.bld.trim()}).length:null;
+ return{n:n,rank:rank,medA:med(A),same:same,nf:withF.length,pctLower:Math.round(lower/withF.length*100),g:g,mine:g[era(p.year)],recent:g[3],bld:bld};
+}
+
+/* ---------- 화면 ---------- */
+var VIEWS={};
+function sideMe(){
+ var p=ls('me',DEF),s=stats(p);
+ return '<div class="card pad" style="border-top:4px solid var(--accent)"><p class="kick">내 의원'+(p.example?' · 예시':'')+'</p><p class="num" style="margin-top:6px"><span style="color:var(--accent)">'+s.rank+'</span><span style="font-size:18px"> / '+s.n+'</span></p><p class="muted" style="font-size:13px">면적이 넓은 순서 ('+p.floor+'층 · '+p.area+'㎡)</p><p style="font-size:13px;margin-top:8px">같은 '+p.floor+'층에 의원 '+s.same+'곳</p><p style="margin-top:12px"><a href="#me" style="font-size:13px;font-weight:700;color:var(--accent)">내 의원 설정 →</a></p></div>';
+}
+VIEWS.today=function(){
+ var items=D.changes.slice().sort(function(a,b){return(b.ahead?1:0)-(a.ahead?1:0)||b.date.localeCompare(a.date)});
+ var st=ls('stars',[]),f=ls('filter','전체'),notif=ls('notif',{'경쟁 변화':true,'시장':true,'제도':true,'트렌드':false});
+ var tags=['전체','경쟁 변화','시장','제도','트렌드','다시 보기'];
+ function list(){
+  var arr=items.filter(function(i){return f==='전체'?true:f==='다시 보기'?st.indexOf(i.id)>=0:i.tag===f});
+  if(!arr.length)return'<p class="muted pad">해당하는 항목이 없습니다.</p>';
+  return arr.map(function(i){
+   var dd=i.ahead?'<span class="chip" style="color:var(--accent)">D-8 · 12/24 시행</span>':'<span class="chip" style="color:var(--muted)">'+i.date.slice(5).replace('-','/')+'</span>';
+   return '<article class="item"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip" style="color:var(--accent)">'+i.tag+'</span>'+dd+'<button class="star" data-id="'+i.id+'" aria-pressed="'+(st.indexOf(i.id)>=0)+'">'+(st.indexOf(i.id)>=0?'★ 다시 보기':'☆ 다시 보기')+'</button></div><h3><a class="tl" href="#a-'+i.id+'">'+esc(i.title)+'</a></h3><p style="font-size:14px">'+esc(i.body)+'</p><p class="pick"><b>고른 이유</b> · '+esc(i.pick)+'</p><div class="meta"><span>출처 · '+esc(i.src)+'</span><span>'+esc(i.obs)+'</span><span>확인된 '+i.kind+'</span>'+(D.art[i.id]?'<a class="more" href="#a-'+i.id+'">자세히 보기 →</a>':'')+'</div></article>'}).join('');
+ }
+ var h='<section class="hero" style="margin-bottom:24px"><p class="kick">TODAY · 2026년 12월 16일</p><h1 style="margin:8px 0 10px">오늘 바뀐 것</h1><p class="dek">경쟁 의원의 홈페이지, 개폐업 기록, 제도 일정에서 오늘 확인된 변화입니다. 모든 항목에 고른 이유와 출처를 붙였습니다.</p></section>';
+ h+='<div class="grid two"><section class="card pad"><div class="chips" id="f">'+tags.map(function(t){return'<button class="fchip" data-f="'+t+'" aria-pressed="'+(t===f)+'">'+t+(t==='다시 보기'?' '+st.length:'')+'</button>'}).join('')+'</div><div id="list">'+list()+'</div></section>';
+ h+='<aside style="display:flex;flex-direction:column;gap:20px">'+sideMe()+'<div class="card pad"><p class="kick" style="color:var(--teal)">이번 달 서면</p><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px"><div><p class="num" style="font-size:34px">+2</p><p class="muted" style="font-size:12px">새 인허가</p></div><div><p class="num" style="font-size:34px">0</p><p class="muted" style="font-size:12px">영업 종료</p></div><div><p class="num" style="font-size:34px">'+D.monthly[D.monthly.length-1].t+'</p><p class="muted" style="font-size:12px">신고 의원</p></div></div><p class="muted" style="font-size:12px;margin-top:8px">11월 기준 · 휴업 포함 · 자료 12/7</p></div>';
+ h+='<div class="card pad"><p class="kick">알림 설정</p><div id="nt" style="margin-top:8px">'+Object.keys(notif).map(function(k){return'<label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:14px;margin:6px 0"><input type="checkbox" data-n="'+k+'" style="width:auto"'+(notif[k]?' checked':'')+'>'+k+' 변화가 생기면</label>'}).join('')+'</div><p class="muted" style="font-size:12px;margin-top:6px">시제품에서는 알림이 발송되지 않습니다. 설정만 이 브라우저에 저장됩니다.</p></div></aside></div>';
+ return{html:h,after:function(){
+  $('#f').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;lw('filter',f);route()});
+  $('#list').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(!b)return;var i=st.indexOf(b.dataset.id);if(i>=0)st.splice(i,1);else st.push(b.dataset.id);lw('stars',st);route()});
+  $('#nt').addEventListener('change',function(e){var k=e.target.dataset.n;if(k){notif[k]=e.target.checked;lw('notif',notif)}});
+ }};
+};
+
+VIEWS.issue=function(){
+ var C=D.clinics,p=ls('me',DEF),s=stats(p),g=s.g;
+ var floorItems=[];for(var f=1;f<=15;f++)floorItems.push({l:f+'F',v:C.filter(function(c){return c.f===f}).length,cls:f>=8?'s-acc':'s-ink'});
+ var eraRows=g.map(function(x){var arr=[];for(var f=1;f<=18;f++){arr.push(C.filter(function(c){return era(c.y)===x.e&&c.f===f}).length/x.nf*100)}
+  var W=640,rh=70,sv='<svg viewBox="0 0 '+W+' '+rh+'" role="img" aria-label="'+ERA[x.e]+' 개설 의원의 층 분포" style="width:100%;min-width:520px;height:auto;display:block"><line x1="0" x2="'+W+'" y1="'+(rh-16)+'" y2="'+(rh-16)+'" class="l-line"/>';
+  arr.forEach(function(v,i){var h=v*1.9,xx=i*(W/18)+5;sv+='<rect x="'+xx+'" y="'+(rh-16-h)+'" width="'+(W/18-10)+'" height="'+h+'" class="'+(x.e===3?'s-acc':'s-ink')+'"/>'});
+  sv+='</svg>';
+  return'<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:end;margin-top:6px"><div><p style="font-weight:700;font-size:14px">'+ERA[x.e]+' 개설</p><p class="muted" style="font-size:12px">'+x.nf+'곳 · 층 중앙값 '+x.floor+'층<br>8층 이상 '+Math.round(x.hi/x.nf*100)+'%</p></div><div class="scroll">'+sv+'</div></div>'}).join('');
+ var sun=C.filter(function(c){return c.c!=null});var sunN=sun.filter(function(c){return c.sun}).length;
+ var late=sun.filter(function(c){return c.c>=20}).length;
+ var hrs={17:0,18:0,19:0,20:0,21:0};sun.forEach(function(c){var h=Math.floor(c.c);if(hrs[h]!==undefined)hrs[h]++});
+ var pict=sun.slice().sort(function(a,b){return(b.sun?1:0)-(a.sun?1:0)}).map(function(c){return'<i'+(c.sun?' class="on"':'')+'></i>'}).join('');
+ var cols=Object.keys(hrs).map(function(h){var k=hrs[h],late2=+h>=20;return'<div class="'+(late2?'late':'')+'"><div class="stack">'+new Array(k+1).join('<i></i>')+'</div><p style="font-size:12px;font-weight:700;margin-top:6px">'+h+'시대</p><p class="muted" style="font-size:12px">'+k+'곳</p></div>'}).join('');
+ var h='<section class="hero" style="margin-bottom:28px"><p class="kick">ISSUE · 2026년 12월 호</p><h1 style="margin:8px 0 12px">새로 문 여는 의원은<br>더 높은 층에 있습니다</h1><p class="dek">서면의 피부·성형 의원 '+s.n+'곳의 개설 시기, 층, 면적을 맞춰 보았습니다. 2015년 이후 면적은 비슷하고, 달라진 것은 층입니다.</p></section>';
+ h+='<section class="card pad"><p class="kick">경쟁 환경</p><h2 style="font-size:24px;line-height:1.4;margin:6px 0 10px">개설 시기별 층 분포</h2><p style="margin-bottom:8px"><a class="more" style="margin:0" href="#a-i1">자세히 보기 →</a></p><p style="max-width:42em">2023년까지 개설한 의원의 층 중앙값은 '+g[0].floor+'~'+g[2].floor+'층입니다. 2024년 이후 개설한 '+g[3].nf+'곳은 중앙값이 '+g[3].floor+'층이고, 그중 '+g[3].hi+'곳('+Math.round(g[3].hi/g[3].nf*100)+'%)이 8층 이상입니다. 면적 중앙값은 2014년 이전 개설군 '+g[0].area+'㎡, 이후 세 시기 '+g[1].area+'㎡, '+g[2].area+'㎡, '+g[3].area+'㎡입니다.</p><div style="margin-top:14px">'+eraRows+'<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px"><span></span><div class="scroll"><div style="display:flex;min-width:520px">'+Array.apply(null,Array(18)).map(function(_,i){return'<span class="muted" style="flex:1;text-align:center;font-size:11px">'+(i+1)+'</span>'}).join('')+'</div></div></div></div><p class="muted" style="font-size:12px;margin-top:6px">막대는 층별 비율(%), 1층부터 18층까지. 붉은색이 2024년 이후 개설군입니다.</p>';
+ h+='<div style="border-left:4px solid var(--accent);padding:6px 0 6px 14px;margin-top:18px;max-width:46em"><p class="kick">편집자 해석</p><p style="font-size:14px">새 의원이 더 높은 층을 택한 이유는 이 자료로 알 수 없습니다. 임대 조건, 호텔·상업 복합 건물의 상층 공급, 외국인 환자 수요 등이 후보일 뿐입니다.</p></div>';
+ h+='<div class="src"><span>출처 · 행정안전부 의원 인허가 정보</span><span>자료 기준 12/7</span><span>확인된 사실 + 편집자 해석(표시)</span></div></section>';
+ h+='<section class="grid two" style="margin-top:20px"><div class="card pad"><p class="kick">경쟁 환경 · 운영</p><h2 style="font-size:24px;line-height:1.4;margin:6px 0 10px">일요일에 진료하는 의원은 '+sun.length+'곳 중 '+sunN+'곳입니다</h2><p style="margin-bottom:8px"><a class="more" style="margin:0" href="#a-i2">자세히 보기 →</a></p><p>진료시간이 확인된 '+sun.length+'곳 가운데 평일 20시 이후까지 여는 곳은 '+late+'곳, 토요일 진료는 '+sun.filter(function(c){return c.sat}).length+'곳입니다. 공공 자료의 진료시간은 병원이 등록한 값이어서 실제와 다를 수 있습니다.</p><p class="muted" style="font-size:13px;margin:14px 0 6px">칸 하나가 의원 한 곳 · 붉은 칸은 일요일 진료</p><div class="picto">'+pict+'</div><p class="muted" style="font-size:13px;margin:20px 0 8px">평일 마감 시각별 의원 수 · 붉은 칸은 20시 이후</p><div class="cols">'+cols+'</div><p class="muted" style="font-size:12px;margin-top:10px">야간과 일요일 수요가 있는지는 이 자료로 알 수 없습니다.</p><div class="src"><span>출처 · 국립중앙의료원 병·의원 찾기, 행정안전부 인허가 정보</span><span>자료 기준 12/7</span></div></div>';
+ h+='<aside style="display:flex;flex-direction:column;gap:20px"><div class="card pad" style="background:var(--teal);color:#fff;border-color:var(--teal)"><p class="kick" style="color:#fff">트렌드</p><h3 style="color:#fff;font-size:20px;line-height:1.45;margin:6px 0 8px">부산 피부과 외국인 환자, 1년 새 4배</h3><p style="margin-bottom:8px"><a href="#a-i3" style="color:#fff;font-weight:700;font-size:13px">자세히 보기 →</a></p><p style="font-size:14px">2025년 피부과 환자는 13,158명에서 52,798명으로 늘었고, 부산 의료관광객 75,879명의 67%입니다. 대만 37.4%, 일본 22.2%, 중국 15%입니다.</p><p style="font-size:12px;margin-top:10px">서면만 따로 집계한 값은 없습니다. 다음 호에서 서면 의원 홈페이지의 외국어 안내 여부부터 확인합니다. · 서울신문, 데일리메디</p></div>';
+ h+='<div class="card pad"><p class="kick">이달의 숫자</p><p class="num" style="margin-top:6px">'+s.medA+'㎡</p><p class="muted" style="font-size:13px">서면 영업 의원 '+s.n+'곳의 면적 중앙값</p></div></aside></section>';
+ h+='<section class="card pad" style="margin-top:20px"><p class="kick">편집 메모</p><div class="grid three" style="margin-top:8px"><div><p style="font-weight:700">이번 호가 고른 것</p><p class="muted" style="font-size:14px">층 분포, 운영 시간, 부산 외국인 환자 흐름. 모두 원장님이 직접 조사하기 번거로운 정보입니다.</p></div><div><p style="font-weight:700">다루지 않은 것</p><p class="muted" style="font-size:14px">의사 수와 장비(자료 접근 신청 필요), 서면 의원의 외국어 안내, 가격·할인.</p></div><div><p style="font-weight:700">다음 호에서 확인</p><p class="muted" style="font-size:14px">12월 개폐업 반영, 층을 옮긴 의원의 사례, 톡스앤필 확장 이전 후속.</p></div></div></section>';
+ return{html:h};
+};
+
+VIEWS.track=function(){
+ var sel=ls('mon','2026-11'),rng=ls('rng',24);
+ var all=D.monthly,rows=all.slice(-rng),q=all.filter(function(r,i){return r.m.slice(5)==='03'||r.m.slice(5)==='06'||r.m.slice(5)==='09'||r.m.slice(5)==='12'||i===all.length-1});
+ var nn=D.news.filter(function(x){return x.date.slice(0,7)===sel}),cc=all.filter(function(r){return r.m===sel})[0]||{n:0,c:0};
+ var h='<section class="hero" style="margin-bottom:24px"><p class="kick">TRACK · 변화 추적</p><h1 style="margin:8px 0 10px">서면 개폐업 기록</h1><p class="dek">행정안전부 인허가 자료의 개설일과 종료일로 월별 변화를 복원했습니다. 막대를 누르면 그달의 새 인허가가 나옵니다.</p></section>';
+ h+='<section class="card pad"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><p class="kick" style="color:var(--ink)"><span style="color:var(--accent)">■ 새 인허가</span> &nbsp; ■ 영업 종료 &nbsp; <span class="muted" style="font-weight:400">단위: 곳</span></p><div class="chips" style="margin:0" id="rg">'+[12,24,36,107].map(function(v){return'<button class="fchip" data-r="'+v+'" aria-pressed="'+(v===rng)+'">'+(v===107?'전체':v+'개월')+'</button>'}).join('')+'</div></div><div class="scroll" id="mc">'+monthSvg(rows,sel)+'</div>';
+ h+='<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><p style="font-weight:700">'+sel.replace('-','년 ')+'월 · 새 인허가 '+cc.n+'곳 · 영업 종료 '+cc.c+'곳</p>'+(nn.length?'<table><thead><tr><th>의원</th><th>인허가일</th><th>층</th><th>면적</th></tr></thead><tbody>'+nn.map(function(x){return'<tr><td>'+esc(x.name)+'</td><td class="tick">'+x.date+'</td><td>'+(x.f?x.f+'층':'-')+'</td><td class="tick">'+x.a+'㎡</td></tr>'}).join('')+'</tbody></table>':'<p class="muted" style="font-size:14px;margin-top:6px">이 달에 영업 중인 새 인허가 의원은 목록에 없습니다. 영업을 마친 의원의 이름은 싣지 않습니다.</p>')+'</div>';
+ h+='<p class="muted" style="font-size:12px;margin-top:12px">‘새 인허가’에는 이전과 명의 변경이 포함됩니다. 진료과목에 피부과 또는 성형외과를 신고한 의원 기준입니다.</p></section>';
+ h+='<section class="card pad" style="margin-top:20px"><p class="kick">누적 · 신고 의원 수(휴업 포함, 분기말)</p><div class="scroll">'+lineSvg(q)+'</div><p class="muted" style="font-size:12px">인허가 자료에 남아 있는 의원 기준입니다. 2018년 말 '+all.filter(function(r){return r.m==='2018-12'})[0].t+'곳에서 2026년 11월 '+all[all.length-1].t+'곳입니다.</p></section>';
+ return{html:h,after:function(){
+  $('#mc').addEventListener('click',function(e){var r=e.target.closest('[data-m]');if(!r)return;lw('mon',r.dataset.m);route()});
+  $('#rg').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b)return;lw('rng',+b.dataset.r);route()});
+ }};
+};
+
+VIEWS.me=function(){
+ var p=ls('me',DEF),s=stats(p),C=D.clinics;
+ var aBins=[];var edges=[0,150,200,250,300,350,400,450,500,550,600];
+ for(var i=0;i<edges.length;i++){var lo=edges[i],hi=edges[i+1]||1e9;aBins.push({l:i===0?'~150':i===edges.length-1?'600~':String(lo),v:C.filter(function(c){return c.a>=lo&&c.a<hi}).length,cls:'s-ink'})}
+ var ai=0;for(var j=0;j<edges.length;j++){if(p.area>=edges[j])ai=j}
+ aBins[ai].cls='s-acc';
+ var fl=[];for(var f=1;f<=15;f++)fl.push({l:f+'F',v:C.filter(function(c){return c.f===f}).length,cls:f===p.floor?'s-acc':'s-ink'});
+ var bl={};C.forEach(function(c){if(c.b)bl[c.b]=(bl[c.b]||0)+1});
+ var opts=Object.keys(bl).filter(function(k){return bl[k]>=2}).sort().map(function(k){return'<option value="'+esc(k)+'">'}).join('');
+ var h='<section class="hero" style="margin-bottom:24px"><p class="kick">MY CLINIC · 내 의원</p><h1 style="margin:8px 0 10px">우리 의원은 서면에서 어디쯤일까</h1><p class="dek">층과 면적, 개설 연도를 넣으면 서면 영업 의원 '+s.n+'곳과 비교한 위치가 바로 계산됩니다. 입력한 값은 이 브라우저에만 저장됩니다.</p></section>';
+ h+='<form class="card pad" id="mf"><div class="form"><div><label for="dong">동</label><select id="dong"><option'+(p.dong==='부전동'?' selected':'')+'>부전동</option><option'+(p.dong==='전포동'?' selected':'')+'>전포동</option></select></div><div><label for="floor">층</label><input id="floor" type="number" min="1" max="30" value="'+p.floor+'" required></div><div><label for="area">면적(㎡)</label><input id="area" type="number" min="30" max="3000" value="'+p.area+'" required></div><div><label for="year">개설 연도</label><input id="year" type="number" min="1990" max="2026" value="'+p.year+'" required></div><div><label for="bld">건물(선택)</label><input id="bld" list="bl" placeholder="예: 서면로 74" value="'+esc(p.bld||'')+'"><datalist id="bl">'+opts+'</datalist></div></div><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">위치 계산</button><button class="btn ghost" type="button" id="rs">예시값으로</button>'+(p.example?'<span class="muted" style="font-size:13px">지금은 A의원(가상) 예시값입니다.</span>':'<span class="muted" style="font-size:13px">저장되었습니다.</span>')+'</div></form>';
+ h+='<div class="grid three" style="margin-top:20px"><div class="card pad" style="border-top:4px solid var(--accent)"><p class="kick">면적</p><p class="num" style="margin-top:6px"><span style="color:var(--accent)">'+s.rank+'</span><span style="font-size:18px"> / '+s.n+'</span></p><p style="font-size:14px">넓은 순서입니다. 중앙값 '+s.medA+'㎡보다 '+(p.area>=s.medA?'+':'')+Math.round(p.area-s.medA)+'㎡입니다.</p></div><div class="card pad"><p class="kick">층</p><p class="num" style="margin-top:6px">'+s.same+'<span style="font-size:18px">곳</span></p><p style="font-size:14px">같은 '+p.floor+'층의 의원입니다. 층이 확인되는 '+s.nf+'곳 중 '+s.pctLower+'%가 더 낮은 층에 있습니다.</p></div><div class="card pad"><p class="kick">건물</p><p class="num" style="margin-top:6px">'+(s.bld==null?'-':Math.max(0,s.bld-0)+'<span style="font-size:18px">곳</span>')+'</p><p style="font-size:14px">'+(s.bld==null?'건물을 입력하면 같은 건물의 의원 수를 보여 줍니다.':p.bld+'에 등록된 영업 의원 수입니다. 자기 의원도 포함입니다.')+'</p></div></div>';
+ h+='<section class="card pad" style="margin-top:20px"><p class="kick">같은 시기 개설한 의원과 비교</p><div class="scroll"><table><thead><tr><th>구분</th><th>의원 수</th><th>층 중앙값</th><th>면적 중앙값</th></tr></thead><tbody><tr style="color:var(--accent);font-weight:700"><td>내 의원</td><td>-</td><td>'+p.floor+'층</td><td class="tick">'+p.area+'㎡</td></tr>'+s.g.map(function(x){return'<tr'+(x.e===era(p.year)?' style="font-weight:700"':'')+'><td>'+ERA[x.e]+' 개설'+(x.e===era(p.year)?' (내 시기)':'')+'</td><td>'+x.n+'곳</td><td>'+x.floor+'층</td><td class="tick">'+x.area+'㎡</td></tr>'}).join('')+'</tbody></table></div><p class="muted" style="font-size:12px;margin-top:8px">개설 시기는 현재 인허가일 기준입니다.</p></section>';
+ h+='<section class="grid" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"><div class="card pad"><p class="kick">면적 분포 (㎡)</p><div class="scroll">'+barSvg(aBins,{aria:'면적별 의원 수',mark:ai,markLabel:'내 의원 '+p.area+'㎡',min:560})+'</div></div><div class="card pad"><p class="kick">층별 의원 수</p><div class="scroll">'+barSvg(fl,{aria:'층별 의원 수',mark:p.floor<=15?p.floor-1:-1,markLabel:'내 의원',min:420,w:560})+'</div></div></section>';
+ h+='<div class="src"><span>출처 · 행정안전부 의원 인허가 정보 · 자료 기준 12/7</span><span>확인된 사실</span></div>';
+ return{html:h,after:function(){
+  $('#mf').addEventListener('submit',function(e){e.preventDefault();var v={dong:$('#dong').value,floor:+$('#floor').value,area:+$('#area').value,year:+$('#year').value,sub:p.sub,bld:$('#bld').value,example:false};lw('me',v);route()});
+  $('#rs').addEventListener('click',function(){lw('me',DEF);route()});
+ }};
+};
+
+VIEWS.archive=function(){
+ var iss=[['시범호 0','병원 일람과 업계 단신','11개 의원의 진료시간 일람과 개폐업 달력을 처음 정리한 호입니다.'],['시범호 1','객실 층에 시술실이 들어왔다','호텔 건물에 들어선 의원과 간판에서 ‘피부과’가 사라지는 흐름, 새 의원 열 곳의 크기를 다뤘습니다.'],['시범호 2','서면 지도에서 이번 달 바뀐 것','시점 층(오늘·연말까지·이번 달)과 내 위치 지면을 처음 시도했습니다.'],['시범호 3','새로 문 여는 의원은 더 높은 층에 있습니다','층·면적·영업 종료 기간을 묶어 경쟁 환경을 읽은 호입니다.'],['2026년 12월 호','새로 문 여는 의원은 더 높은 층에 있습니다 (서비스판)','이 서비스의 이번 호입니다. 같은 분석을 내 의원 값으로 다시 계산할 수 있습니다.']];
+ var h='<section class="hero" style="margin-bottom:24px"><p class="kick">ARCHIVE · 지난 호</p><h1 style="margin:8px 0 10px">지난 호</h1><p class="dek">시범호 네 권과 서비스판 첫 호입니다. 시안 보드는 별도 디자인 파일에 있습니다.</p></section><div class="grid three">';
+ iss.forEach(function(x,i){h+='<article class="card pad" style="border-top:4px solid '+(i===4?'var(--accent)':'var(--ink)')+'"><p class="kick" style="color:var(--muted)">'+x[0]+'</p><h3 style="font-size:19px;line-height:1.45;margin:6px 0 8px">'+x[1]+'</h3><p class="muted" style="font-size:14px">'+x[2]+'</p>'+(i===4?'<p style="margin-top:12px"><a href="#issue" style="font-weight:700;font-size:13px;color:var(--accent)">이번 호 보기 →</a></p>':'')+'</article>'});
+ return{html:h+'</div>'};
+};
+
+VIEWS.widget=function(){
+ var snip='&lt;iframe src="이 서비스 주소/widget.html?card=today" width="360" height="330" style="border:0"&gt;&lt;/iframe&gt;';
+ var h='<section class="hero" style="margin-bottom:24px"><p class="kick">WIDGET · 위젯</p><h1 style="margin:8px 0 10px">홈페이지에 붙이는 카드</h1><p class="dek">아래 카드는 실제로 동작하는 위젯 화면입니다. 의원 홈페이지에 붙이면 매일 보는 카드가 되고, 누르면 이 서비스로 이어집니다. 오른쪽 카드는 이 브라우저의 내 의원 값을 읽습니다.</p></section>';
+ h+='<div class="grid three">'+['today','me','month'].map(function(c){return'<div><iframe title="위젯 '+c+'" src="widget.html?card='+c+'" style="border:0;width:100%;height:'+(c==='today'?340:230)+'px;background:transparent"></iframe></div>'}).join('')+'</div>';
+ h+='<section class="card pad" style="margin-top:20px"><p class="kick">설치 코드(시안)</p><pre style="margin:8px 0 0;white-space:pre-wrap;word-break:break-all;font-size:13px;background:var(--bg);padding:12px;border:1px solid var(--line)">'+snip+'</pre><p class="muted" style="font-size:13px;margin-top:8px">어느 홈페이지에서든 이 코드 한 줄이면 붙습니다. 위젯만으로 오늘의 변화와 내 위치를 보고, 눌러서 서비스의 기사, 변화 추적, 알림 설정으로 이어집니다.</p></section>';
+ return{html:h};
+};
+
+
+function tbl(t){return'<div class="scroll"><table><thead><tr>'+t.head.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+t.rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function dynC4(){
+ var C=D.clinics,nn=D.news.filter(function(x){return x.date.slice(0,7)==='2026-11'});
+ if(!nn.length)return'';
+ var h='<h2>이번 달 새 인허가 2곳, 서면 안에서의 위치</h2><div class="scroll"><table><thead><tr><th>의원</th><th>층</th><th>면적</th><th>같은 층 의원</th><th>면적 순위</th></tr></thead><tbody>';
+ nn.forEach(function(x){var same=C.filter(function(c){return c.f===x.f}).length,rank=C.filter(function(c){return c.a>x.a}).length+1;
+  h+='<tr><td>'+esc(x.name)+'</td><td>'+x.f+'층</td><td class="tick">'+x.a+'㎡</td><td class="tick">'+same+'곳</td><td class="tick">'+C.length+'곳 중 '+rank+'위</td></tr>'});
+ return h+'</tbody></table></div><p class="muted" style="font-size:12px">순위는 서면 영업 의원 '+C.length+'곳 면적 기준이며, 순위가 높다고 우위를 뜻하지 않습니다. 같은 층 의원 수에는 새로 들어온 곳이 포함되지 않을 수 있습니다.</p>';
+}
+
+function dynFloors(){
+ var C=D.clinics,g=stats(ls('me',DEF)).g;
+ var h='<h2>시기별 숫자</h2><div class="scroll"><table><thead><tr><th>개설 시기</th><th>의원 수</th><th>층 중앙값</th><th>8층 이상</th><th>면적 중앙값</th></tr></thead><tbody>'+g.map(function(x){return'<tr><td>'+ERA[x.e]+'</td><td class="tick">'+x.n+'곳</td><td class="tick">'+x.floor+'층</td><td class="tick">'+Math.round(x.hi/x.nf*100)+'% ('+x.hi+'/'+x.nf+')</td><td class="tick">'+x.area+'㎡</td></tr>'}).join('')+'</tbody></table></div>';
+ var fl=[];for(var f=1;f<=15;f++)fl.push({l:f+'F',v:C.filter(function(c){return c.f===f}).length,cls:f>=8?'s-acc':'s-ink'});
+ return h+'<h2>층별 의원 수 (전체)</h2><div class="scroll">'+barSvg(fl,{aria:'층별 의원 수',min:520})+'</div><p class="muted" style="font-size:12px">붉은 막대는 8층 이상입니다. 이번 호 화면의 시기별 분포 그래프와 이어서 보세요.</p>';
+}
+function dynHours(){
+ var C=D.clinics.filter(function(c){return c.c!=null}),hrs={17:0,18:0,19:0,20:0,21:0};C.forEach(function(c){var h=Math.floor(c.c);if(hrs[h]!==undefined)hrs[h]++});
+ var rows=Object.keys(hrs).map(function(h){return[h+'시대',hrs[h]+'곳',Math.round(hrs[h]/C.length*100)+'%']});
+ return '<h2>평일 마감 시각</h2>'+tbl({head:['마감','의원 수','비중'],rows:rows})+'<h2>요일별 진료</h2>'+tbl({head:['구분','의원 수'],rows:[['토요일 진료',C.filter(function(c){return c.sat}).length+'곳'],['일요일 진료',C.filter(function(c){return c.sun}).length+'곳'],['평일 20시 이후까지',C.filter(function(c){return c.c>=20}).length+'곳']]})+'<p class="muted" style="font-size:12px">기준: 평일 진료시간이 확인된 '+C.length+'곳.</p>';
+}
+VIEWS.article=function(id){
+ var a=D.art[id],it=D.changes.filter(function(c){return c.id===id})[0]||(a&&a.meta);
+ if(!a||!it)return{html:'<p>항목을 찾지 못했습니다. <a href="#today">오늘로 돌아가기</a></p>'};
+ var ids=a.meta?['i1','i2','i3']:D.changes.map(function(c){return c.id}).filter(function(x){return D.art[x]}),k=ids.indexOf(id),pv=ids[k-1],nx=ids[k+1];
+ function t(x){var c=D.changes.filter(function(c){return c.id===x})[0];return c?c.title:D.art[x].meta.title}
+ var st=ls('stars',[]),on=st.indexOf(id)>=0;
+ var h='<article class="art"><a class="back" href="'+(a.back||'#today')+'">← '+(a.back?'이번 호':'오늘 바뀐 것')+'</a><p class="kick" style="margin-top:14px">'+esc(it.tag)+' · '+it.date.replace(/-/g,'.')+'</p><h1 style="font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.4;margin:8px 0;max-width:20em">'+esc(it.title)+'</h1><p class="lede">'+esc(a.lede)+'</p>';
+ h+='<div class="meta"><span>출처 · '+esc(it.src)+'</span><span>'+esc(it.obs)+'</span><span>확인된 '+it.kind+'</span><button class="star" id="as" aria-pressed="'+on+'">'+(on?'★ 다시 보기':'☆ 다시 보기')+'</button></div>';
+ a.sections.forEach(function(s){
+  h+='<h2>'+esc(s.h)+'</h2>';
+  if(s.p)s.p.forEach(function(p){h+='<p>'+esc(p)+'</p>'});
+  if(s.bullets)h+='<ul>'+s.bullets.map(function(b){return'<li>'+esc(b)+'</li>'}).join('')+'</ul>';
+  if(s.table)h+=tbl(s.table);
+ });
+ if(a.dyn==='c4')h+=dynC4();if(a.dyn==='floors')h+=dynFloors();if(a.dyn==='hours')h+=dynHours();
+ h+='<div class="watch"><b>다음에 볼 것</b> · '+esc(a.watch)+'</div>';
+ h+='<p class="pick" style="max-width:40em"><b>고른 이유</b> · '+esc(it.pick)+'</p>';
+ h+='<div class="src"><span>출처</span>'+a.srcs.map(function(s){return /^https?:/.test(s[1])?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':'<span>'+esc(s[0])+'</span>'}).join('')+'</div>';
+ h+='<div class="pn"><span>'+(pv?'<a href="#a-'+pv+'"><small>이전 글</small>'+esc(t(pv))+'</a>':'')+'</span><span style="text-align:right">'+(nx?'<a href="#a-'+nx+'"><small>다음 글</small>'+esc(t(nx))+'</a>':'')+'</span></div></article>';
+ return{html:h,after:function(){$('#as').addEventListener('click',function(){var i=st.indexOf(id);if(i>=0)st.splice(i,1);else st.push(id);lw('stars',st);route()})}};
+};
+/* ---------- 라우팅 ---------- */
+function route(){
+ var k=(location.hash||'#today').slice(1),aid=null;if(/^a-/.test(k)){aid=k.slice(2);k='today'}else if(!VIEWS[k])k='today';
+ $('#tabs').innerHTML=TABS.map(function(t){return'<a href="#'+t[0]+'"'+(t[0]===k?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('');
+ var v=aid?VIEWS.article(aid):VIEWS[k]();$('#view').innerHTML=v.html;if(v.after)v.after();
+}
+window.addEventListener('hashchange',function(){route();window.scrollTo(0,0)});
+Promise.all(['clinics','monthly','new','changes','articles','auto'].map(function(n){return fetch('data/'+n+'.json').then(function(r){return r.json()}).catch(function(){return n==='auto'?[]:Promise.reject()})})).then(function(r){
+ D.clinics=r[0];D.monthly=r[1];D.news=r[2];D.changes=r[3];D.art=r[4];D.changes=(r[5]||[]).concat(D.changes);route();
+}).catch(function(){$('#view').innerHTML='<p>데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+})();
+</script>
+
+</html>
