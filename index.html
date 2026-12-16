@@ -261,10 +261,10 @@ VIEWS.archive=function(){
 };
 
 VIEWS.widget=function(){
- var snip='&lt;iframe src="이 서비스 주소/widget.html?card=today" width="360" height="330" style="border:0"&gt;&lt;/iframe&gt;';
+ var B=location.origin+location.pathname.replace(/[^\/]*$/,'');var snip=['today','me','month'].map(function(c){return esc('<script src="'+B+'embed.js" data-card="'+c+'"></'+'script>')}).join('\n');
  var h='<section class="hero" style="margin-bottom:24px"><p class="kick">WIDGET · 위젯</p><h1 style="margin:8px 0 10px">홈페이지에 붙이는 카드</h1><p class="dek">아래 카드는 실제로 동작하는 위젯 화면입니다. 의원 홈페이지에 붙이면 매일 보는 카드가 되고, 누르면 이 서비스로 이어집니다. 오른쪽 카드는 이 브라우저의 내 의원 값을 읽습니다.</p></section>';
  h+='<div class="grid three">'+['today','me','month'].map(function(c){return'<div><iframe title="위젯 '+c+'" src="widget.html?card='+c+'" style="border:0;width:100%;height:'+(c==='today'?340:230)+'px;background:transparent"></iframe></div>'}).join('')+'</div>';
- h+='<section class="card pad" style="margin-top:20px"><p class="kick">설치 코드(시안)</p><pre style="margin:8px 0 0;white-space:pre-wrap;word-break:break-all;font-size:13px;background:var(--bg);padding:12px;border:1px solid var(--line)">'+snip+'</pre><p class="muted" style="font-size:13px;margin-top:8px">어느 홈페이지에서든 이 코드 한 줄이면 붙습니다. 위젯만으로 오늘의 변화와 내 위치를 보고, 눌러서 서비스의 기사, 변화 추적, 알림 설정으로 이어집니다.</p></section>';
+ h+='<section class="card pad" style="margin-top:20px"><p class="kick">설치 코드</p><pre style="margin:8px 0 0;white-space:pre-wrap;word-break:break-all;font-size:13px;background:var(--bg);padding:12px;border:1px solid var(--line)">'+snip+'</pre><p class="muted" style="font-size:13px;margin-top:8px">원하는 카드의 코드 한 줄을 홈페이지 본문에 붙이면 됩니다. 그누보드 같은 게시판 솔루션, 다른 CMS, 직접 만든 HTML 모두 같습니다. 카드 높이는 자동으로 맞춰지고, 카드를 누르면 이 서비스가 새 창으로 열립니다. <a href="embed-demo.html" target="_blank" style="font-weight:700;color:var(--accent)">외부 홈페이지에 붙인 모습 보기 →</a> 위젯만으로 오늘의 변화와 내 위치를 보고, 눌러서 서비스의 기사, 변화 추적, 알림 설정으로 이어집니다.</p></section>';
  return{html:h};
 };
 

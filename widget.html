@@ -28,7 +28,7 @@ Promise.all(['clinics','monthly','changes'].map(function(n){return fetch('data/'
  var C=r[0],M=r[1],X=r[2],h='';
  if(card==='today'){
   var it=X.slice().sort(function(a,b){return(b.ahead?1:0)-(a.ahead?1:0)||b.date.localeCompare(a.date)}).slice(0,3);
-  h='<p class="k">오늘의 변화 · 12월 16일</p><div style="margin-top:4px">'+it.map(function(i){return'<div class="r">'+(i.ahead?'<b style="color:var(--accent)">D-8</b> ':'')+i.title+'</div>'}).join('')+'</div><a class="more" href="'+href+'" target="_blank"><span>서비스에서 전체 보기</span><span>→</span></a>';
+  h='<p class="k">오늘의 변화 · '+(function(){var d=it.reduce(function(m,i){return i.ahead?m:(i.date>m?i.date:m)},'0000');return d.slice(5,7)*1+'월 '+d.slice(8,10)*1+'일'})()+'</p><div style="margin-top:4px">'+it.map(function(i){return'<div class="r">'+(i.ahead?'<b style="color:var(--accent)">D-8</b> ':'')+i.title+'</div>'}).join('')+'</div><a class="more" href="'+href+'" target="_blank"><span>서비스에서 전체 보기</span><span>→</span></a>';
  }else if(card==='me'){
   var p=ls('me',{floor:4,area:320,example:true}),big=C.filter(function(c){return c.a>p.area}).length+1,m=med(C.map(function(c){return c.a}));
   h='<p class="k">내 위치'+(p.example?' · 예시':'')+'</p><p class="num" style="margin-top:6px"><span style="color:var(--accent)">'+big+'</span><span style="font-size:17px"> / '+C.length+'</span></p><p class="mut">면적 순서 · '+p.floor+'층 · '+p.area+'㎡</p><p class="mut" style="margin-top:4px">같은 층 의원 '+C.filter(function(c){return c.f===p.floor}).length+'곳 · 중앙값 '+m+'㎡</p><a class="more" href="'+href+'" target="_blank"><span>내 의원 자세히</span><span>→</span></a>';
@@ -37,6 +37,6 @@ Promise.all(['clinics','monthly','changes'].map(function(n){return fetch('data/'
   h='<p class="k">이번 달 서면 · '+l.m.replace('-','.')+'</p><div style="display:flex;gap:18px;margin-top:8px"><div><p class="num">+'+l.n+'</p><p class="mut">새 인허가</p></div><div><p class="num">'+l.c+'</p><p class="mut">영업 종료</p></div><div><p class="num">'+l.t+'</p><p class="mut">신고 의원</p></div></div><a class="more" href="'+href+'" target="_blank"><span>변화 추적 보기</span><span>→</span></a>';
  }
  document.getElementById('w').innerHTML='<div class="w">'+h+'</div>';
-}).catch(function(){document.getElementById('w').textContent='불러오지 못했습니다.'});
+}).catch(function(){document.getElementById('w').textContent='불러오지 못했습니다.'}).then(function(){try{parent.postMessage({brief:'h',card:card,height:document.documentElement.scrollHeight},'*')}catch(e){}});
 })();
 </script></body></html>

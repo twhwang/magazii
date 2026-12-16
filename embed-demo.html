@@ -1,0 +1,5 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>외부 홈페이지 설치 예시</title>
+<style>body{margin:0;font:15px/1.7 system-ui,'Noto Sans KR',sans-serif;background:#fff;color:#222}header{background:#2b6a5e;color:#fff;padding:18px 24px;font-weight:700;font-size:18px}main{max-width:900px;margin:0 auto;padding:24px;display:grid;gap:24px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}@media(max-width:700px){main{grid-template-columns:1fr}}.box{border:1px solid #ddd;padding:18px}small{color:#777}h2{margin:0 0 8px;font-size:17px}</style></head><body>
+<header>가상의 의원 홈페이지 (예시)</header>
+<main><section><div class="box"><h2>병원 소개</h2><p>이 페이지는 다른 도메인의 홈페이지에 위젯을 붙였을 때의 모습을 보여 주는 예시입니다. 오른쪽 열의 카드는 아래 한 줄로 붙인 것입니다.</p><p><small>&lt;script src="embed.js" data-card="today"&gt;&lt;/script&gt;</small></p></div><div class="box" style="margin-top:24px"><h2>진료 안내</h2><p>평일 10:00~19:00 · 토요일 10:00~15:00</p></div></section>
+<aside><script src="embed.js" data-card="today"></script><div style="height:12px"></div><script src="embed.js" data-card="month"></script></aside></main></body></html>
