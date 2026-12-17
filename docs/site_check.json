@@ -1,0 +1,295 @@
+[
+ {
+  "who": "더올림의원",
+  "url": "https://theolimclinic.co.kr/",
+  "page": {
+   "final": "https://theolimclinic.co.kr/",
+   "status": 200,
+   "len": 4492,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면 더올림의원 | 리프팅 · 다이어트 · 탈모약"
+  }
+ },
+ {
+  "who": "리제로의원",
+  "url": "https://rezeroclinic.com/",
+  "page": {
+   "final": "https://rezeroclinic.com/",
+   "status": 200,
+   "len": 15312,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "리제로의원 | 부산 서면 피부과"
+  }
+ },
+ {
+  "who": "부산서면닥터에버스의원",
+  "url": "https://busan-seomyeon.drevers.com/",
+  "page": {
+   "final": "https://busan-seomyeon.drevers.com/",
+   "status": 200,
+   "len": 4449,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산피부과 닥터에버스의원 부산서면점 | 서면피부과 · 서면역피부과"
+  }
+ },
+ {
+  "who": "서면에스라인",
+  "url": "",
+  "result": "no-url"
+ },
+ {
+  "who": "상상의원",
+  "url": "https://bs.sangsangclinic.com/about/contact.php",
+  "page": {
+   "final": "https://bs.sangsangclinic.com/about/contact.php",
+   "status": 200,
+   "len": 10494,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산상상의원 오시는길-부산상상의원, 상상의원부산, 부산상상의원 오시는길, 3호선 부산역 8번출구"
+  },
+  "root": {
+   "final": "https://bs.sangsangclinic.com/",
+   "status": 200,
+   "len": 10404,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산상상의원-부산 상상의원, 상상의원 부산, 지방분해주사, MPL, MPL주사, 다이어트, 지방분해, 다이어"
+  }
+ },
+ {
+  "who": "더붐",
+  "url": "https://www.theboomclinic.com/",
+  "page": {
+   "final": "https://www.theboomclinic.com/",
+   "status": 200,
+   "len": 5502,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "더붐의원 서면본점 I 부산피부과ㅣ서면피부과"
+  }
+ },
+ {
+  "who": "체미안",
+  "url": "https://www.chemian.kr/",
+  "page": {
+   "final": "https://www.chemian.kr/",
+   "status": 200,
+   "len": 1244,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산서면 체미안의원 진료과목 피부과 | 서면역 9번 출구 인근 가까운 곳 위치한 피부과"
+  }
+ },
+ {
+  "who": "바로그 서면역",
+  "url": "https://barogclinic.com/seomyeon/",
+  "page": {
+   "final": "https://barogclinic.com/seomyeon/",
+   "status": 200,
+   "len": 1082,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "바로그의원 서면점 — 바로그의원"
+  },
+  "root": {
+   "final": "https://barogclinic.com/",
+   "status": 200,
+   "len": 535,
+   "name": false,
+   "road": false,
+   "phone": false,
+   "title": "바로그의원 — 전국 지점 안내"
+  }
+ },
+ {
+  "who": "닥터셈매직뷰티",
+  "url": "https://magicbeauty.quv.kr/",
+  "page": {
+   "final": "https://magicbeauty.quv.kr/",
+   "status": 200,
+   "len": 2888,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "닥터셈매직뷰티의원"
+  }
+ },
+ {
+  "who": "타임성형외과의원",
+  "url": "https://www.timesurgery.co.kr/",
+  "page": {
+   "final": "https://www.timesurgery.co.kr/",
+   "status": 200,
+   "len": 2882,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "타임성형외과의원 | 부산 서면 성형외과 전문의 | 서면역 성형외과"
+  }
+ },
+ {
+  "who": "플로리아의원",
+  "url": "https://www.floriaclinic.co.kr/",
+  "page": {
+   "final": "https://www.floriaclinic.co.kr/",
+   "status": 200,
+   "len": 4697,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면 피부과 | 플로리아의원"
+  }
+ },
+ {
+  "who": "리노보의원",
+  "url": "https://renovow.com/",
+  "page": {
+   "final": "https://renovow.com/",
+   "status": 200,
+   "len": 1879,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면성형외과, 가슴성형, 리프팅 | 리노보의원"
+  }
+ },
+ {
+  "who": "뮤즈의원 서면점",
+  "url": "https://museclinic.co.kr/busan/m_location.php",
+  "page": {
+   "final": "https://museclinic.co.kr/busan/m_location.php",
+   "status": 200,
+   "len": 3137,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "뮤즈클리닉 서면점"
+  },
+  "root": {
+   "final": "https://museclinic.co.kr/",
+   "status": 200,
+   "len": 3098,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "MUSECLINIC | 뮤즈클리닉"
+  }
+ },
+ {
+  "who": "더페이스성형외과의원",
+  "url": "https://theface-dr.co.kr/",
+  "page": {
+   "final": "https://theface-dr.co.kr/",
+   "status": 200,
+   "len": 6210,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면 더페이스성형외과의원"
+  }
+ },
+ {
+  "who": "유앤아이의원 부산점",
+  "url": "https://www.bsuni114.co.kr/direction/",
+  "page": {
+   "final": "https://www.bsuni114.co.kr/direction/",
+   "status": 200,
+   "len": 1669,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "유앤아이의원 부산점ㅣ부산피부과ㅣ서면피부과"
+  },
+  "root": {
+   "final": "https://www.bsuni114.co.kr/",
+   "status": 200,
+   "len": 58360,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "유앤아이의원 부산점ㅣ부산피부과ㅣ서면피부과"
+  }
+ },
+ {
+  "who": "당신의피부과의원",
+  "url": "https://yourskinclinic.co.kr/51",
+  "page": {
+   "final": "https://yourskinclinic.co.kr/51",
+   "status": 200,
+   "len": 4290,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "당신의피부과의원"
+  },
+  "root": {
+   "final": "https://yourskinclinic.co.kr/",
+   "status": 200,
+   "len": 3289,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "당신의피부과의원"
+  }
+ },
+ {
+  "who": "제이오성형외과의원",
+  "url": "https://www.jeiops.com/",
+  "page": {
+   "final": "https://www.jeiops.com/",
+   "status": 200,
+   "len": 5161,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면 | 제이오성형외과"
+  }
+ },
+ {
+  "who": "티엔티성형외과",
+  "url": "https://www.busaneyeplastics.com/ko",
+  "page": {
+   "final": "https://www.busaneyeplastics.com/ko",
+   "status": 200,
+   "len": 9253,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "부산 서면 눈성형·눈매교정 | 티엔티성형외과 성형외과 전문의 2인"
+  },
+  "root": {
+   "final": "https://www.busaneyeplastics.com/",
+   "status": 200,
+   "len": 22333,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": "T&amp;T Plastic Surgery Busan Seomyeon | Eye &amp; Anti-Agin"
+  }
+ },
+ {
+  "who": "스타피부과",
+  "url": "https://star-pibu.com/",
+  "page": {
+   "final": "https://star-pibu.com/",
+   "status": 200,
+   "len": 3936,
+   "name": true,
+   "road": true,
+   "phone": true,
+   "title": ""
+  }
+ }
+]
