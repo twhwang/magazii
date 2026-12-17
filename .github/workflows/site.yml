@@ -1,7 +1,9 @@
 name: site
 on:
   push: {branches: [main]}
-  schedule: [{cron: '20 20 * * *'}]   # 매일 05:20 KST
+  schedule:   # 매일 아침(KST). 예약 실행이 밀리거나 빠질 수 있어 두 번 둔다(두 번째는 변화가 없으면 아무 일도 안 한다)
+    - cron: '17 21 * * *'   # 06:17 KST
+    - cron: '43 23 * * *'   # 08:43 KST
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: false}
