@@ -1,0 +1,129 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "pageNo": 1,
+      "numOfRows": 100,
+      "totalCount": 8,
+      "items": {
+        "item": [
+          {
+            "MNG_NO": "sample-1",
+            "BPLC_NM": "예시1의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과, 성형외과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20240115",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 12-3, 4층 (가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-2",
+            "BPLC_NM": "예시2의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과, 성형외과",
+            "SALS_STTS_CD": "02",
+            "SALS_STTS_NM": "휴업",
+            "GFA": "120.56",
+            "LCPMT_YMD": "2025-01-01",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 12-3, 4층 (가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-3",
+            "BPLC_NM": "예시3의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과, 성형외과",
+            "SALS_STTS_CD": "03",
+            "SALS_STTS_NM": "폐업",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20250201",
+            "CLSBIZ_YMD": "20250302",
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 12-3, 4층 (가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-4",
+            "BPLC_NM": "예시4의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "77",
+            "LCPMT_YMD": "20250305",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 샘플로10길 27, 지하 1층",
+            "LOTNO_ADDR": "가상광역시 예시구 나동 12-3"
+          },
+          {
+            "MNG_NO": "sample-5",
+            "BPLC_NM": "예시5의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과, 성형외과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20240115",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 10 (다가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-6",
+            "BPLC_NM": "예시6의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "정형외과, 내과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20240115",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 12-3, 4층 (가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-7",
+            "BPLC_NM": "예시7의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "피부과, 성형외과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20240115",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구역 예시로 12 (가동)",
+            "LOTNO_ADDR": null
+          },
+          {
+            "MNG_NO": "sample-8",
+            "BPLC_NM": "예시8의원",
+            "MDLCR_INST_BTP_NM": "의원",
+            "MDEXM_SBJCT_CN_NM": "성형외과",
+            "SALS_STTS_CD": "01",
+            "SALS_STTS_NM": "영업/정상",
+            "GFA": "120.56",
+            "LCPMT_YMD": "20250401",
+            "CLSBIZ_YMD": null,
+            "LCPMT_RTRCN_YMD": null,
+            "ROAD_NM_ADDR": "가상광역시 예시구 예시로 18 (가동)",
+            "LOTNO_ADDR": null
+          }
+        ]
+      }
+    }
+  }
+}
