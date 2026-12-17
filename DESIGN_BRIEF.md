@@ -4,7 +4,7 @@
 부산 서면 피부·성형 의원 원장을 위한 웹 서비스 시제품. 매거진 형식으로 읽히지만 매일 바뀌는 정보, 지난 호, 변화 추적, 내 의원 비교, 홈페이지 위젯이 있는 서비스다. 사용자는 대부분 읽기만 하고 반응(다시 보기, 한 문항 투표)은 가볍게 한다.
 - 데이터 형식: docs/DATA_CONTRACT.md · 수집 명세: docs/SPEC_COLLECT.md · 회원 명세: docs/SPEC_MEMBER.md
 - 실제 페이지: https://twhwang.github.io/magazii/
-- 소스: 이 저장소. 화면은 `index.html` 하나(해시 라우트 #today #issue #track #me #archive #widget, 상세 #a-c1~c7, #a-i1~i3)와 `widget.html`. 데이터는 `data/*.json`.
+- 소스: 이 저장소. 화면은 `index.html` 하나(해시 라우트 #today #issue #track #me #archive #widget, 상세 #a-c1~c7, #a-i1~i3)와 `widget.html`. 데이터는 `data/` 아래(구조는 docs/DATA_CONTRACT.md).
 
 ## 2. 지금의 문제
 - 안정적이지만 평평하다. 같은 카드·같은 간격이 반복되어 ‘정리된 보고서’ 느낌이 난다.
