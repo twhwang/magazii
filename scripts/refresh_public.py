@@ -5,6 +5,7 @@ import math
 import os
 import re
 import sys
+import time
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -55,7 +56,16 @@ def fetch_district(key, district):
     total = None
     page = 1
     while total is None or len(rows) < total:
-        data = read_page(opener, request_url(key, district, page))
+        for attempt in range(4):
+            try:
+                data = read_page(opener, request_url(key, district, page))
+                break
+            except (OSError, ValueError):
+                # 서버가 연결을 끊거나 응답이 깨진 경우만 다시 시도한다. 원인 문구는 남기지 않는다.
+                if attempt == 3:
+                    raise RefreshError("요청 반복 실패")
+                time.sleep(2 * (attempt + 1))
+        time.sleep(0.5)
         response = data["response"]
         code = str(response["header"]["resultCode"])
         if code not in ("0", "00", "0000", "NORMAL_SERVICE"):
