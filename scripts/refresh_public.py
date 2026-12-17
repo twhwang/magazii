@@ -159,45 +159,52 @@ def summarize(board, rows, today, start):
     clinics, new = [], []
     opened, closed = Counter(), Counter()
     stop = month_index(today)
+    bad = 0
     for row in rows:
-        if (row.get("MDLCR_INST_BTP_NM") or row.get("BZSTAT_SE_NM")) != "의원":
-            continue
-        label = subject_label(row, board["specialty"])
-        if not label:
-            continue
-        address = location(row, district, board["region"]["dongs"])
-        if not address:
-            continue
-        dong, building, floor = address
-        building = public_text(building)
-        permit = parse_date(row["LCPMT_YMD"])
-        if permit > today:
-            continue
-        status = str(row["SALS_STTS_CD"]).zfill(2)
-        endings = [parse_date(row[field]) for field in ("CLSBIZ_YMD", "LCPMT_RTRCN_YMD")
-                   if row.get(field)]
-        end = min(endings) if endings else None
-        if (end and end < permit) or (not end and status not in ("01", "02")):
-            raise RefreshError("영업 상태 또는 종료일 확인 필요")
-        month = month_index(permit)
-        opened[month] += 1
-        if end:
-            closed[month_index(end)] += 1
+        try:
+            if (row.get("MDLCR_INST_BTP_NM") or row.get("BZSTAT_SE_NM")) != "의원":
+                continue
+            label = subject_label(row, board["specialty"])
+            if not label:
+                continue
+            address = location(row, district, board["region"]["dongs"])
+            if not address:
+                continue
+            dong, building, floor = address
+            building = public_text(building)
+            permit = parse_date(row["LCPMT_YMD"])
+            if permit > today:
+                continue
+            status = str(row["SALS_STTS_CD"]).zfill(2)
+            endings = [parse_date(row[field]) for field in ("CLSBIZ_YMD", "LCPMT_RTRCN_YMD")
+                       if row.get(field)]
+            end = min(endings) if endings else None
+            if (end and end < permit) or (not end and status not in ("01", "02")):
+                raise RefreshError("영업 상태 또는 종료일 확인 필요")
+            month = month_index(permit)
+            opened[month] += 1
+            if end:
+                closed[month_index(end)] += 1
 
-        active = status == "01" and (not end or end > today)
-        is_new = stop - 24 <= month < stop
-        if not (active or is_new):
-            continue
-        area = float(row["GFA"])
-        if not math.isfinite(area) or area < 0:
-            raise RefreshError("면적 확인 필요")
-        if active:
-            clinics.append({"f": floor, "a": round(area, 1), "y": permit.year, "d": dong,
-                            "s": label, "c": None, "sat": None, "sun": None, "b": building})
-        if is_new:
-            new.append({"name": public_text(row["BPLC_NM"]), "date": permit.isoformat(),
-                        "f": floor, "a": round(area), "addr": building})
+            active = status == "01" and (not end or end > today)
+            is_new = stop - 24 <= month < stop
+            if not (active or is_new):
+                continue
+            area = float(row["GFA"])
+            if not math.isfinite(area) or area < 0:
+                raise RefreshError("면적 확인 필요")
+            if active:
+                clinics.append({"f": floor, "a": round(area, 1), "y": permit.year, "d": dong,
+                                "s": label, "c": None, "sat": None, "sun": None, "b": building})
+            if is_new:
+                new.append({"name": public_text(row["BPLC_NM"]), "date": permit.isoformat(),
+                            "f": floor, "a": round(area), "addr": building})
 
+        except (RefreshError, KeyError, ValueError, TypeError):
+            bad += 1  # 형식이 깨진 개별 행은 건너뛰고 개수만 센다. 내용은 남기지 않는다.
+    print("건너뛴 행", bad)
+    if bad > 0.10 * (len(clinics) + bad):
+        raise RefreshError("형식 오류 행이 너무 많음")
     if not clinics:
         raise RefreshError("영업 중인 의원이 없어 기존 자료 유지")
     clinics.sort(key=lambda r: (r["d"], -r["y"], r["b"], r["f"] or 0, r["a"], r["s"]))

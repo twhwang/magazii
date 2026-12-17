@@ -24,6 +24,9 @@ def fixture():
     return json.loads(FIXTURE.read_text(encoding="utf-8"))
 
 
+import refresh_public as _rp
+_rp.time.sleep = lambda seconds: None  # 재시도 대기는 테스트에서 건너뛴다
+
 class ApiTests(unittest.TestCase):
     def test_key_encoded_once(self):
         for value in ("+/=", "%2B%2F%3D", "%2b%2f%3d"):
