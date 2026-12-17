@@ -16,7 +16,7 @@ data/shared/{changes,articles}.json    모든 판이 공유하는 기사(제도 
 - 화면·위젯은 `?board=<판>`을 받는다. 없으면 직전에 고른 판(localStorage), 그다음 default. 판이 둘 이상이면 머리글에 판 선택이 생긴다. `embed.js`는 `data-board="<판>"`을 받는다.
 - ‘오늘’ 피드는 판의 `auto.json` + 판의 `changes.json` + 공유 `changes.json`을 합쳐 보여 준다. 기사는 판 것이 공유 것을 덮어쓴다.
 - 수집기(`scripts/collect.py`)는 `data/boards/*/board.json`을 모두 순회한다. 새 판은 폴더와 `board.json`을 만들고 `boards.json`에 한 줄 추가하면 된다(기준본이 없는 첫 수집은 변화로 기록하지 않는다).
-- **알려진 미완:** ‘이번 호’ 화면의 편집 문구(머리기사, 해석)는 서면 판에 맞춰 손으로 쓴 것이다. 판마다 `issue.json`으로 옮기는 것이 다음 과제.
+- ‘이번 호’ 화면의 편집 문구는 판마다 `issue.json`에 둔다. 파일이 없으면 화면은 “이번 호는 준비 중” 안내를 보인다. 차트와 수치 문장은 `clinics.json`에서 화면이 계산한다.
 
 ## 원칙
 - 사실만 기록한다. 해석은 `articles.json`의 편집자 해석 구간에서만 한다.
@@ -32,6 +32,7 @@ data/shared/{changes,articles}.json    모든 판이 공유하는 기사(제도 
 | `boards/<판>/new.json` | 최근 새 인허가 의원(이름 포함) | 월 1회 |
 | `boards/<판>/changes.json`, `shared/changes.json` | 편집한 ‘오늘 바뀐 것’ 항목 | 수시, 편집자 |
 | `boards/<판>/auto.json` | 자동 감지한 홈페이지 문구 변화 | 매일, 수집 스크립트 |
+| `boards/<판>/issue.json` | ‘이번 호’ 편집 문구(제목, 요약, 해석, 트렌드 카드, 편집 메모) | 월 1회, 편집자 |
 | `boards/<판>/articles.json`, `shared/articles.json` | 항목별 상세 기사 본문 | 수시, 편집자 |
 | `boards/<판>/snap/state.json` | 추적 홈페이지의 정규화 텍스트 기준본 | 매일, 수집 스크립트 |
 
@@ -51,6 +52,9 @@ data/shared/{changes,articles}.json    모든 판이 공유하는 기사(제도 
 
 ### articles.json (객체, 키는 changes의 id 또는 i1~i3)
 `lede` · `sections[]`(`h`, 그리고 `p[]` | `bullets[]` | `table{head[],rows[][]}` 중 하나 이상) · `watch`(다음에 볼 것) · `srcs[][제목, url]` · 선택 `dyn`(‘c4’ ‘floors’ ‘hours’: 화면이 데이터로 그리는 블록) · 이번 호 기사는 `meta`(tag/date/title/src/obs/kind/pick)와 `back`
+
+### issue.json (객체)
+`label` · `title`(줄바꿈은 `\n`) · `dek`(`{n}`은 의원 수로 치환) · `floors_interp`(편집자 해석 한 단락) · `floors_src[]` · `hours_src[]` · `trend{title,text,note}` · `memo{chosen,skipped,next}`. 모든 문자열은 일반 텍스트(HTML 불가).
 
 ### snap/state.json
 `date` · `sites{도메인:{who,lines[≤1500],n,sha}}`
