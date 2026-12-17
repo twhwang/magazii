@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
@@ -92,6 +92,28 @@ class RefreshTests(unittest.TestCase):
     def run_fixture(self, data):
         with patch.object(refresh, "read_page", return_value=data):
             refresh.refresh_all(self.root, "", TODAY)
+
+    def test_cli_with_offline_http_response(self):
+        response = io.BytesIO(FIXTURE.read_bytes())
+        response.status = 200
+        output = io.StringIO()
+        with patch.dict(os.environ, {"DATA_GO_KR_KEY": "%2B%2F%3D"}), patch.object(
+                refresh, "BOARDS", self.root), patch.object(
+                refresh, "build_opener") as opener, patch.object(refresh, "datetime") as clock:
+            clock.strptime = datetime.strptime
+            clock.now.return_value = datetime(2025, 4, 4)
+            opener.return_value.open.return_value = response
+            with redirect_stdout(output), redirect_stderr(output):
+                self.assertEqual(refresh.main(), 0)
+        request = opener.return_value.open.call_args.args[0]
+        self.assertEqual(urlsplit(request).hostname, "apis.data.go.kr")
+        self.assertEqual(urlsplit(request).path, "/1741000/clinics/info")
+        self.assertIn("serviceKey=%2B%2F%3D&", request)
+        for marker in ("+/=", "%2B%2F%3D", "예시1의원", "sample-1"):
+            self.assertNotIn(marker, output.getvalue())
+        self.assertEqual(len(self.read("clinics.json")), 3)
+        self.assertEqual(len(self.read("monthly.json")), 3)
+        self.assertEqual(len(self.read("new.json")), 4)
 
     def test_filters_counts_and_anonymous_schema(self):
         self.run_fixture(fixture())
