@@ -121,6 +121,7 @@ class BoardTests(unittest.TestCase):
         }}}), encoding="utf-8")
         noise = [
             "누적 1,234건", "오늘 456명", "TODAY: 99", "슬라이드 02 / 12", "조회수 987",
+            "오늘 : 123", "접속 135", "카운터 4567", "전체 486", "금일 120",
             "오후 3시 20분", "10 : 34 : 56", "방금 5분 전", "김*수", "이 ○ ○", "박OO님",
             "최●● 접수", "예약자 안내", "홍** 상담", "시술 1.9만원", "행사 9,900 원",
             "할 인 안내", "２０％ OFF", "혜택가 안내", "한정 1 + 1", "₩ 10000", "시술 전후 사진",
@@ -132,6 +133,14 @@ class BoardTests(unittest.TestCase):
             self.assertEqual(site["n"], 1)
         self.run_day("2026-06-02", html.replace("456", "789"), f"<p>{stable}</p>")
         self.assertEqual(self.auto.read_text(encoding="utf-8"), "[]")
+
+    def test_keep_dated_notices_and_ignore_clock_updates(self):
+        self.run_day("2026-06-01", "<p>야간 진료 안내</p>", "<p>진료 일정 안내</p>")
+        self.run_day("2026-06-02", "<p>야간 진료 안내</p><p>6/6 공휴일 휴진</p>",
+                     "<p>진료 일정 안내</p><p>오전 09:45 현재</p>")
+        items = json.loads(self.auto.read_text(encoding="utf-8"))
+        self.assertEqual(len(items), 1)
+        self.assertIn("6/6 공휴일 휴진", items[0]["body"])
 
     def test_failure_isolation_daily_count_and_recovery(self):
         baseline = "<p>진료 일정 안내</p>"
