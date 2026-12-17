@@ -1,0 +1,76 @@
+name: Monthly public clinic data
+
+on:
+  schedule:
+    # 매월 4일 06:37 KST. 행안부 자료는 이틀 전 기준으로 갱신된다.
+    - cron: '37 21 3 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/refresh_public.py
+      - scripts/test_refresh_public.py
+      - scripts/fixtures/clinics_response.json
+      - .github/workflows/monthly.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test with offline fixtures
+        run: python3 -m unittest discover -s scripts -p 'test_refresh_public.py' -v
+      - name: Check missing-key exit
+        run: |
+          result=$(env -u DATA_GO_KR_KEY python3 scripts/refresh_public.py)
+          test "$result" = '건너뜀'
+          git diff --exit-code --quiet -- data/boards
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: monthly-public-data
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh clinic data
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 scripts/refresh_public.py
+      - name: Open a data-only review PR if files changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- data/boards)" ]]; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git add -- ':(glob)data/boards/*/clinics.json' \
+                     ':(glob)data/boards/*/monthly.json' \
+                     ':(glob)data/boards/*/new.json'
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          month=$(TZ=Asia/Seoul date +%Y-%m)
+          branch="codex/collect-public-$month-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "[수집] $month 의원 인허가 자료 갱신"
+          git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title "[수집] $month 의원 인허가 자료 갱신" \
+            --body "행안부 의원 조회서비스로 영업 의원, 월별 개폐업, 최근 24개월 신규 인허가 자료를 갱신했습니다. 오프라인 fixture 테스트와 키 누락 검사를 통과했습니다. DATA_CONTRACT.md 변경은 없습니다. 집계 증감과 진료시간 이월 결과를 검토해 주세요."
