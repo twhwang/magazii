@@ -41,3 +41,15 @@ A = "https://apis.data.go.kr/1741000/clinics/info"
 call(A, {"returnType": "json", "cond[ROAD_NM_ADDR::LIKE]": "부산광역시 부산진구"}, "codex request shape")
 call(A, {"returnType": "json"}, "no filter")
 call("http://apis.data.go.kr/1741000/clinics/info", {"returnType": "json", "cond[ROAD_NM_ADDR::LIKE]": "부산광역시 부산진구"}, "http variant")
+print("--- run codex fetch_district")
+import traceback; sys.path.insert(0, os.path.dirname(__file__))
+try:
+    import refresh_public as R
+    rows = R.fetch_district(key, "부산광역시 부산진구")
+    print("fetched rows:", len(rows))
+    import collections
+    print("keys of row0:", sorted(rows[0])[:5])
+except Exception as e:
+    print("EXC", type(e).__name__, "| args are hidden")
+    for f in traceback.extract_tb(e.__traceback__)[-4:]:
+        print("  at", os.path.basename(f.filename), f.lineno, f.name, "|", (f.line or "")[:110])
