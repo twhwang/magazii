@@ -1,0 +1,14 @@
+name: Verify site candidates
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/verify_sites.py
+      - run: |
+          git config user.name "magazii-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/site_check.json; git commit -m "site check result" || exit 0; git push

@@ -1,0 +1,173 @@
+[
+ {
+  "who": "더올림의원",
+  "url": "https://theolimclinic.co.kr/",
+  "name_on_site": "더올림의원",
+  "address_on_site": "부산광역시 부산진구 중앙대로 749, 6층",
+  "phone_on_site": "051-710-4470",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "리제로의원",
+  "url": "https://rezeroclinic.com/",
+  "name_on_site": "리제로의원",
+  "address_on_site": "부산광역시 부산진구 신천대로50번길 61 2층",
+  "phone_on_site": "051-715-7227",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "부산서면닥터에버스의원",
+  "url": "https://busan-seomyeon.drevers.com/",
+  "name_on_site": "닥터에버스의원 부산서면점",
+  "address_on_site": "부산광역시 부산진구 가야대로 772, 롯데호텔 부산 7층",
+  "phone_on_site": "051-710-7508",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "서면에스라인",
+  "url": "",
+  "name_on_site": "",
+  "address_on_site": "",
+  "phone_on_site": "",
+  "confidence": "불확실",
+  "note": "의원 공식 홈페이지를 확인하지 못함. 폐업·이전 여부도 미확인."
+ },
+ {
+  "who": "상상의원",
+  "url": "https://bs.sangsangclinic.com/about/contact.php",
+  "name_on_site": "상상의원",
+  "address_on_site": "부산광역시 부산진구 중앙대로 686 3층 (경암빌딩)",
+  "phone_on_site": "051-817-7337",
+  "confidence": "보통",
+  "note": "이전 가능성. 공식 오시는 길의 서면역 2번 출구 안내와 같은 페이지 소개 문구의 7번 출구 안내가 다름. 이전 시점은 미확인."
+ },
+ {
+  "who": "더붐",
+  "url": "https://www.theboomclinic.com/",
+  "name_on_site": "더붐의원",
+  "address_on_site": "부산광역시 부산진구 서면로 68번길 15 풍년빌딩 5~6층, 2층",
+  "phone_on_site": "051.914.7575 / 051.914.7979",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "체미안",
+  "url": "https://www.chemian.kr/",
+  "name_on_site": "체미안의원",
+  "address_on_site": "부산광역시 부산진구 가야대로 785, 인제메디컬센터 5층",
+  "phone_on_site": "051-816-4200/4066",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "바로그 서면역",
+  "url": "https://barogclinic.com/seomyeon/",
+  "name_on_site": "바로그의원 서면점",
+  "address_on_site": "부산광역시 부산 진구 중앙대로 691번길 9 (2,3)층",
+  "phone_on_site": "0507.1449.4433",
+  "confidence": "보통",
+  "note": "공식 지점명은 서면점. 서면역점이라는 표기는 확인하지 못함."
+ },
+ {
+  "who": "닥터셈매직뷰티",
+  "url": "https://magicbeauty.quv.kr/",
+  "name_on_site": "닥터셈매직뷰티의원",
+  "address_on_site": "부산광역시 부산진구 중앙대로 711, 8층",
+  "phone_on_site": "051-710-0080",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "타임성형외과의원",
+  "url": "https://www.timesurgery.co.kr/",
+  "name_on_site": "타임성형외과의원",
+  "address_on_site": "부산광역시 부산진구 부전로 66번길 36, 2/3F",
+  "phone_on_site": "051-807-2030",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "플로리아의원",
+  "url": "https://www.floriaclinic.co.kr/",
+  "name_on_site": "플로리아의원",
+  "address_on_site": "부산 부산진구 중앙대로 664 이랜드 PEER 서면 2층",
+  "phone_on_site": "051-808-6020",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "리노보의원",
+  "url": "https://renovow.com/",
+  "name_on_site": "리노보의원",
+  "address_on_site": "부산 부산진구 서면로 25, 삼한골든뷰 6층",
+  "phone_on_site": "051.816.0102",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "뮤즈의원 서면점",
+  "url": "https://museclinic.co.kr/busan/m_location.php",
+  "name_on_site": "뮤즈의원",
+  "address_on_site": "부산시 진구 중앙대로 698 동강빌딩 3층",
+  "phone_on_site": "051-804-6561",
+  "confidence": "높음",
+  "note": "주소의 진구는 홈페이지 원문 표기."
+ },
+ {
+  "who": "더페이스성형외과의원",
+  "url": "https://theface-dr.co.kr/",
+  "name_on_site": "더페이스성형외과의원",
+  "address_on_site": "부산광역시 부산진구 부전로66번길 22 (부전동)",
+  "phone_on_site": "051-817-3806~8",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "유앤아이의원 부산점",
+  "url": "https://www.bsuni114.co.kr/direction/",
+  "name_on_site": "유앤아이의원 부산점",
+  "address_on_site": "부산 부산진구 중앙대로 677 (부전동, 파고다 아카데미) 본관 4층, 5층",
+  "phone_on_site": "051-715-6025",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "당신의피부과의원",
+  "url": "https://yourskinclinic.co.kr/51",
+  "name_on_site": "당신의피부과의원",
+  "address_on_site": "부산광역시 부산진구 서면로 25 삼한골든뷰 4층 403호",
+  "phone_on_site": "051-924-1201",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "제이오성형외과의원",
+  "url": "https://www.jeiops.com/",
+  "name_on_site": "제이오 성형외과의원",
+  "address_on_site": "부산광역시 부산진구 서면로 68번길 1, 12,13층 (부전동, 노블레스타워)",
+  "phone_on_site": "051-715-5259",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "티엔티성형외과",
+  "url": "https://www.busaneyeplastics.com/ko",
+  "name_on_site": "티엔티성형외과",
+  "address_on_site": "부산광역시 부산진구 서면로68번길 52, 5층",
+  "phone_on_site": "+82 51-937-7722",
+  "confidence": "높음",
+  "note": ""
+ },
+ {
+  "who": "스타피부과",
+  "url": "https://star-pibu.com/",
+  "name_on_site": "스타피부과",
+  "address_on_site": "부산광역시 부산진구 서면로 74 아이온시티빌딩 4층",
+  "phone_on_site": "051-818-2300",
+  "confidence": "높음",
+  "note": ""
+ }
+]
