@@ -22,9 +22,13 @@ p,h3{margin:0}
 (function(){
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function med(a){var b=a.slice().sort(function(x,y){return x-y}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+function qs0(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&#]*)'));return m?decodeURIComponent(m[1]):null}
 var card=(location.search.match(/card=(\w+)/)||[])[1]||'today';
-var href='./#'+(card==='today'?'today':card==='me'?'me':'track');
-Promise.all(['clinics','monthly','changes'].map(function(n){return fetch('data/'+n+'.json').then(function(r){return r.json()})})).then(function(r){
+var bq=qs0('board'),href='./'+(bq?'?board='+encodeURIComponent(bq):'')+'#'+(card==='today'?'today':card==='me'?'me':'track');
+(function(){function qs(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&#]*)'));return m?decodeURIComponent(m[1]):null}
+function jf(u,d){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return d})}
+return jf('data/boards.json',[]).then(function(Bs){var id=qs('board')||ls('board',null);var b=Bs.filter(function(x){return x.id===id})[0]||Bs.filter(function(x){return x['default']})[0]||Bs[0];window.BRD=b;var base='data/boards/'+b.id+'/';
+ return Promise.all([jf(base+'clinics.json',[]),jf(base+'monthly.json',[]),jf(base+'changes.json',[]),jf(base+'auto.json',[]),jf('data/shared/changes.json',[])]).then(function(r){return[r[0],r[1],r[3].concat(r[2],r[4])]})})})().then(function(r){
  var C=r[0],M=r[1],X=r[2],h='';
  if(card==='today'){
   var it=X.slice().sort(function(a,b){return(b.ahead?1:0)-(a.ahead?1:0)||b.date.localeCompare(a.date)}).slice(0,3);
@@ -34,7 +38,7 @@ Promise.all(['clinics','monthly','changes'].map(function(n){return fetch('data/'
   h='<p class="k">내 위치'+(p.example?' · 예시':'')+'</p><p class="num" style="margin-top:6px"><span style="color:var(--accent)">'+big+'</span><span style="font-size:17px"> / '+C.length+'</span></p><p class="mut">면적 순서 · '+p.floor+'층 · '+p.area+'㎡</p><p class="mut" style="margin-top:4px">같은 층 의원 '+C.filter(function(c){return c.f===p.floor}).length+'곳 · 중앙값 '+m+'㎡</p><a class="more" href="'+href+'" target="_blank"><span>내 의원 자세히</span><span>→</span></a>';
  }else{
   var l=M[M.length-1];
-  h='<p class="k">이번 달 서면 · '+l.m.replace('-','.')+'</p><div style="display:flex;gap:18px;margin-top:8px"><div><p class="num">+'+l.n+'</p><p class="mut">새 인허가</p></div><div><p class="num">'+l.c+'</p><p class="mut">영업 종료</p></div><div><p class="num">'+l.t+'</p><p class="mut">신고 의원</p></div></div><a class="more" href="'+href+'" target="_blank"><span>변화 추적 보기</span><span>→</span></a>';
+  h='<p class="k">이번 달 '+BRD.short+' · '+l.m.replace('-','.')+'</p><div style="display:flex;gap:18px;margin-top:8px"><div><p class="num">+'+l.n+'</p><p class="mut">새 인허가</p></div><div><p class="num">'+l.c+'</p><p class="mut">영업 종료</p></div><div><p class="num">'+l.t+'</p><p class="mut">신고 의원</p></div></div><a class="more" href="'+href+'" target="_blank"><span>변화 추적 보기</span><span>→</span></a>';
  }
  document.getElementById('w').innerHTML='<div class="w">'+h+'</div>';
 }).catch(function(){document.getElementById('w').textContent='불러오지 못했습니다.'}).then(function(){try{parent.postMessage({brief:'h',card:card,height:document.documentElement.scrollHeight},'*')}catch(e){}});

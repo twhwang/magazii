@@ -1,0 +1,29 @@
+{
+ "id": "busan-seomyeon-derm",
+ "name": "부산 서면 피부·성형",
+ "short": "서면",
+ "brand": "서면 클리닉 브리프",
+ "default": true,
+ "region": {
+  "sido": "부산광역시",
+  "sigungu": "부산진구",
+  "dongs": [
+   "부전동",
+   "전포동"
+  ]
+ },
+ "specialty": [
+  "피부과",
+  "성형외과"
+ ],
+ "sites": {
+  "toxnfill12.com": {
+   "who": "톡스앤필",
+   "url": "https://toxnfill12.com/"
+  },
+  "bsuni114.co.kr": {
+   "who": "유앤아이",
+   "url": "https://bsuni114.co.kr/"
+  }
+ }
+}
