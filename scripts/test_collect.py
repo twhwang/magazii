@@ -2,13 +2,14 @@
 import html
 import io
 import json
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from email.message import Message
 from pathlib import Path
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 import collect
 
@@ -65,6 +66,43 @@ class RequestTests(unittest.TestCase):
                     collect.download(opener, "https://a.test/")
                 self.assertEqual(opener.open.call_count, 2)
 
+    def test_html_robots_is_absent_only_on_success(self):
+        for kind in ("text/html", "application/xhtml+xml", "text/plain"):
+            with self.subTest(kind=kind):
+                opener = Mock()
+                opener.open.side_effect = [
+                    Response(b"<!DOCTYPE html><html>\nUser-agent: *\nDisallow: /\n</html>", kind),
+                    Response(b"home"),
+                ]
+                self.assertEqual(collect.download(opener, "https://a.test/")[0], b"home")
+                self.assertEqual(opener.open.call_count, 2)
+
+    def test_fixed_error_codes_from_requests(self):
+        def allow():
+            return Response(b"User-agent: *\nAllow: /", "text/plain")
+
+        cases = [
+            ("robots", [Response(b"User-agent: *\nDisallow: /", "text/plain")]),
+            ("http_status", [HTTPError("https://a.test/robots.txt", 403, "private", {},
+                                      io.BytesIO(b"<html>restricted</html>"))]),
+            ("http_status", [allow(), HTTPError("https://a.test/", 503, "private", {}, io.BytesIO())]),
+            ("redirect", [allow(), redirect("/")]),
+            ("redirect", [allow(), redirect("https://other.test/")]),
+            ("timeout", [allow(), URLError(TimeoutError("private"))]),
+            ("network", [allow(), URLError("private")]),
+            ("decode", [allow(), Response(b"\xff")]),
+            ("content_type", [allow(), Response(b"private", "image/png")]),
+            ("blocked", [allow(), Response(b"<title>Access denied</title>")]),
+            ("short_page", [allow(), Response(b"<p>private</p>")]),
+        ]
+        for expected, sequence in cases:
+            with self.subTest(expected=expected):
+                opener = Mock()
+                opener.open.side_effect = sequence
+                with patch.object(collect, "build_opener", return_value=opener):
+                    self.assertEqual(collect.collect_lines("https://a.test/"), ([], expected))
+                self.assertEqual(opener.open.call_count, len(sequence))
+
     def test_http_failure_and_truncation(self):
         for result in (HTTPError("https://a.test/", 503, "unavailable", {}, io.BytesIO()),
                        Response(b"short"), Response(b"binary", "image/png")):
@@ -106,9 +144,9 @@ class BoardTests(unittest.TestCase):
         self.config.write_text(json.dumps({"id": "sample", "sites": self.sites}), encoding="utf-8")
         self.log = io.StringIO()
 
-    def run_day(self, day, *responses):
+    def run_day(self, day, *responses, retry=False):
         with patch.object(collect, "fetch", side_effect=responses) as fetch, redirect_stdout(self.log):
-            collect.collect_board(self.config, day, {})
+            collect.collect_board(self.config, day, {}, retry_slot=retry)
         self.assertEqual(fetch.call_count, len(responses))
         return json.loads(self.state.read_text(encoding="utf-8"))["sites"]
 
@@ -161,6 +199,62 @@ class BoardTests(unittest.TestCase):
         self.assertEqual([item["who"] for item in items], ["a", "b"])
         self.assertIn("새로 나타난 문구: ‘공휴일 휴진 안내’", items[0]["body"])
         self.assertIn("사라진 문구: ‘진료 일정 안내’", items[0]["body"])
+
+    def test_only_retry_failed_site_once_and_count_days(self):
+        day = "2026-06-01"
+        page = "<p>진료 일정 안내</p>"
+        first = self.run_day(day, TimeoutError("private detail"), page)
+        self.assertEqual(first["a.test"]["last_error"], "timeout")
+        self.assertEqual(self.run_day(day), first)
+        error = HTTPError("https://a.test/private-url", 503, "private reason", {},
+                          io.BytesIO(b"private body"))
+        second = self.run_day(day, error, retry=True)
+        self.assertEqual(second["a.test"]["last_error"], "http_status")
+        self.assertEqual(second["a.test"]["failures"], 1)
+        self.assertTrue(second["a.test"]["retry_used"])
+        self.assertEqual(second["b.test"], first["b.test"])
+        self.assertEqual(self.run_day(day, retry=True), second)
+        self.assertEqual(self.run_day(day), second)
+        for output in (self.log.getvalue(), self.state.read_text(), self.auto.read_text()):
+            self.assertNotIn("private", output)
+        next_day = self.run_day("2026-06-02", OSError("private"), page)
+        self.assertEqual(next_day["a.test"]["failures"], 2)
+        self.assertFalse(next_day["a.test"]["retry_used"])
+        recovered = self.run_day("2026-06-02", page, retry=True)
+        self.assertEqual(recovered["a.test"]["failures"], 0)
+        self.assertIsNone(recovered["a.test"]["last_error"])
+        self.assertEqual(self.auto.read_text(), "[]")
+
+    def test_legacy_failure_retry_and_first_success(self):
+        day = "2026-06-01"
+        self.state.parent.mkdir()
+        old = {"who": "a", "lines": [], "sha": "", "n": 0, "last_attempt": day, "failures": 1}
+        self.state.write_text(json.dumps({"sites": {"a.test": old}}), encoding="utf-8")
+        page = "<p>진료 일정 안내</p>"
+        result = self.run_day(day, page, page, retry=True)
+        for site in result.values():
+            self.assertEqual(site["failures"], 0)
+            self.assertIsNone(site["last_error"])
+        self.assertEqual(self.run_day(day, retry=True), result)
+        self.assertEqual(self.auto.read_text(), "[]")
+
+    def test_shared_url_caches_code_without_exception_text(self):
+        self.sites["b.test"]["url"] = self.sites["a.test"]["url"]
+        self.config.write_text(json.dumps({"id": "sample", "sites": self.sites}), encoding="utf-8")
+        result = self.run_day("2026-06-01", RuntimeError("private detail"))
+        self.assertEqual([site["last_error"] for site in result.values()], ["unknown", "unknown"])
+        self.assertNotIn("private", self.log.getvalue() + self.state.read_text())
+
+    def test_second_schedule_flag_from_environment(self):
+        with patch.object(collect, "ROOT", self.config.parent), patch.object(
+                collect, "collect_board", return_value=0) as run, redirect_stdout(self.log):
+            config = self.config.parent / "data/boards/board/board.json"
+            config.parent.mkdir(parents=True)
+            config.write_text("{}", encoding="utf-8")
+            for flag in ("false", "true"):
+                with patch.dict(os.environ, {"COLLECT_RETRY": flag}):
+                    collect.main()
+                self.assertEqual(run.call_args.kwargs["retry_slot"], flag == "true")
 
     def test_failure_before_first_success_and_snapshot_limit(self):
         long_page = "".join(f"<p>안내 항목 {i}</p>" for i in range(1510))
