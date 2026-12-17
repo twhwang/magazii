@@ -3,11 +3,12 @@
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import unicodedata
 from html.parser import HTMLParser
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
@@ -17,6 +18,33 @@ AGENT = "MagaziiBot/1.0"
 MAX_BYTES = 4 * 1024 * 1024
 MAX_LINES = 1500
 MAX_REDIRECTS = 5
+
+
+class FetchError(ValueError):
+    """수집기가 직접 판별한 고정 코드만 전달한다."""
+
+    CODES = {"robots", "redirect", "http_status", "timeout", "decode", "network",
+             "content_type", "response_size", "blocked", "short_page", "empty", "config"}
+
+    def __init__(self, code):
+        self.code = code if code in self.CODES else "unknown"
+        super().__init__(self.code)
+
+
+def error_code(error):
+    if isinstance(error, FetchError):
+        return error.code
+    if isinstance(error, HTTPError):
+        return "redirect" if 300 <= error.code < 400 else "http_status"
+    if isinstance(error, URLError):
+        return "timeout" if isinstance(error.reason, TimeoutError) else "network"
+    if isinstance(error, TimeoutError):
+        return "timeout"
+    if isinstance(error, UnicodeDecodeError):
+        return "decode"
+    if isinstance(error, OSError):
+        return "network"
+    return "unknown"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -32,7 +60,7 @@ def checked_url(url, origin):
             or parts.port not in (None, 443 if parts.scheme == "https" else 80)
             or (origin.scheme == "https" and parts.scheme != "https")
             or parts.hostname.removeprefix("www.") != origin.hostname.removeprefix("www.")):
-        raise ValueError("unsafe URL")
+        raise FetchError("config")
     return parts
 
 
@@ -44,7 +72,7 @@ def download(opener, url, *, robots=False):
         url = urldefrag(url).url
         parts = checked_url(url, origin)
         if url in visited:
-            raise ValueError("redirect loop")
+            raise FetchError("redirect")
         visited.add(url)
         if not robots:
             root = urljoin(url, "/robots.txt")
@@ -54,7 +82,7 @@ def download(opener, url, *, robots=False):
                 rules.parse(raw.decode("utf-8-sig").splitlines())
                 policies[root] = rules
             if not policies[root].can_fetch(AGENT, url):
-                raise ValueError("robots denied")
+                raise FetchError("robots")
 
         request = Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
         try:
@@ -65,24 +93,32 @@ def download(opener, url, *, robots=False):
                     return b"", None
                 if error.code not in (301, 302, 303, 307, 308) or not error.headers.get("Location"):
                     raise
-                target = urljoin(url, error.headers["Location"])
-                checked_url(target, parts)
+                try:
+                    target = urljoin(url, error.headers["Location"])
+                    checked_url(target, parts)
+                except ValueError:
+                    raise FetchError("redirect") from None
                 url = target
                 continue
         with response:
             if response.status != 200:
-                raise ValueError("incomplete response")
+                raise FetchError("http_status")
             kind = response.headers.get_content_type()
-            if robots and kind == "text/html":
-                raise ValueError("invalid robots response")
+            if robots and kind in ("text/html", "application/xhtml+xml"):
+                return b"", None
             if not robots and kind not in ("text/html", "application/xhtml+xml"):
-                raise ValueError("unexpected content type")
+                raise FetchError("content_type")
             raw = response.read(MAX_BYTES + 1)
             size = response.headers.get("Content-Length")
-            if len(raw) > MAX_BYTES or (size is not None and int(size) != len(raw)):
-                raise ValueError("invalid response size")
+            if len(raw) > MAX_BYTES or (size is not None and
+                                       (not size.isdecimal() or int(size) != len(raw))):
+                raise FetchError("response_size")
+            # 일부 서버는 홈페이지 HTML을 text/plain으로 돌려준다.
+            if robots and re.match(br"(?:\xef\xbb\xbf)?\s*<(?:!doctype\s+html|html|head|body)\b",
+                                   raw, re.I):
+                return b"", None
             return raw, response.headers.get_content_charset()
-    raise ValueError("too many redirects")
+    raise FetchError("redirect")
 
 
 def decode_page(raw, charset):
@@ -107,16 +143,18 @@ def decode_page(raw, charset):
             return raw.decode(encoding)
         except UnicodeDecodeError:
             continue
-    raise ValueError("invalid encoding")
+    raise FetchError("decode")
 
 
 def fetch(url):
     raw, charset = download(build_opener(NoRedirect()), url)
     body = decode_page(raw, charset)
-    if len(body) <= 2000 or re.search(
+    if re.search(
             r"<title[^>]*>\s*(?:access denied|just a moment|forbidden|captcha|접근 차단)",
             body, re.I):
-        raise ValueError("short or blocked page")
+        raise FetchError("blocked")
+    if len(body) <= 2000:
+        raise FetchError("short_page")
     return body
 
 
@@ -216,7 +254,16 @@ def change_item(today, dom, who, old, current):
     }
 
 
-def collect_board(config, today, cache):
+def collect_lines(url):
+    # 여러 판이 URL을 공유해도 같은 결과와 오류 코드를 사용한다.
+    try:
+        lines = norm(fetch(url))
+        return (lines, None) if lines else ([], "empty")
+    except Exception as error:
+        return [], error_code(error)
+
+
+def collect_board(config, today, cache, *, retry_slot=False):
     board = json.loads(config.read_text(encoding="utf-8"))
     state_path = config.parent / "snap/state.json"
     auto_path = config.parent / "auto.json"
@@ -235,25 +282,29 @@ def collect_board(config, today, cache):
         old = clean(site["lines"])
         if old != site["lines"]:
             site.update(snapshot(old))
-        if site.get("last_attempt") == today:
+        same_day = site.get("last_attempt") == today
+        failures = site.get("failures", 0)
+        if same_day and (not retry_slot or not failures or site.get("retry_used")):
             continue
-        site["last_attempt"] = today
+        site.update(last_attempt=today, retry_used=retry_slot)
+        url = meta.get("url")
         try:
-            url = meta["url"]
+            if not isinstance(url, str) or not url or not meta.get("who"):
+                raise FetchError("config")
             if url not in cache:
-                cache[url] = None
-                cache[url] = norm(fetch(url))
-            lines = cache[url]
-            if not lines:
-                raise ValueError("no usable text")
+                cache[url] = collect_lines(url)
+            lines, code = cache[url]
+            if code:
+                raise FetchError(code)
             current = snapshot(lines)
             item = change_item(today, dom, meta["who"], old, current["lines"])
         except Exception as error:
-            # 응답, URL 및 예외 문자열에는 개인정보가 포함될 수 있다.
-            site["failures"] = site.get("failures", 0) + 1
-            print("skip", board["id"], dom, type(error).__name__, "failures", site["failures"])
+            # 재시도 실패도 같은 날에는 한 번만 집계한다.
+            site["failures"] = failures if same_day else failures + 1
+            site["last_error"] = error_code(error)
+            print("skip", board["id"], dom, site["last_error"], "failures", site["failures"])
             continue
-        site.update(current, who=meta["who"], failures=0)
+        site.update(current, who=meta["who"], failures=0, last_error=None)
         if item and item["id"] not in ids:
             new.append(item)
             ids.add(item["id"])
@@ -274,7 +325,9 @@ def main():
     today = datetime.datetime.now(kst).date().isoformat()
     cache = {}
     boards = sorted((ROOT / "data/boards").glob("*/board.json"))
-    print("total", sum(collect_board(config, today, cache) for config in boards))
+    retry_slot = os.environ.get("COLLECT_RETRY") == "true"
+    total = sum(collect_board(config, today, cache, retry_slot=retry_slot) for config in boards)
+    print("total", total)
 
 
 if __name__ == "__main__":
