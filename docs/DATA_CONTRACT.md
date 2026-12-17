@@ -57,9 +57,14 @@ data/shared/{changes,articles}.json    모든 판이 공유하는 기사(제도 
 `label` · `title`(줄바꿈은 `\n`) · `dek`(`{n}`은 의원 수로 치환) · `floors_interp`(편집자 해석 한 단락) · `floors_src[]` · `hours_src[]` · `trend{title,text,note}` · `memo{chosen,skipped,next}`. 모든 문자열은 일반 텍스트(HTML 불가).
 
 ### snap/state.json
-`date` · `sites{도메인:{who,lines[≤1500],n,sha,failures?,last_attempt?}}`
+`date` · `sites{도메인:{who,lines[≤1500],n,sha,failures?,last_attempt?,last_error?,retry_used?}}`
 
-- `failures`는 사이트별 연속 수집 실패 횟수(정수)로, 없으면 0으로 보고 성공 시 0으로 되돌린다. `last_attempt`는 같은 날 중복 요청과 중복 집계를 막기 위한 마지막 시도일(한국 시간 기준)이다. 두 필드는 수집기 내부용이며 화면에 표시하지 않는다.
+- `failures`는 연속으로 실패한 수집일 수(기본 0)다. 같은 날 두 번 실패해도 한 번만 센다. 성공하면 0으로 초기화한다.
+- `last_attempt`는 마지막 시도일(한국 시간)이다. `retry_used`는 그날 두 번째 예약 실행에서 이미 시도했는지 나타내는 불리언(기본 false)이다. 그날 첫 시도가 실패한 사이트만 두 번째 예약 실행에서 한 번 더 요청한다. 첫 실행이 누락됐다면 두 번째 실행에서 정상 수집한다. 수동 실행은 당일 재시도 기회를 소모하지 않는다.
+- `last_error`는 마지막 실패의 종류다. 성공하면 null로 지운다. 기존 자료에 필드가 없으면 원인을 알 수 없다. 실패 응답 본문, 요청 URL, 예외 메시지는 저장하지 않는다.
+  - `robots`(접근 금지), `redirect`(허용되지 않은 이동·루프·한도 초과), `http_status`(HTTP 오류), `timeout`(시간 초과), `decode`(디코딩 실패), `network`(기타 연결 실패)
+  - `content_type`(응답 유형), `response_size`(크기·잘림), `blocked`(차단 페이지), `short_page`(짧은 페이지), `empty`(유효 문구 없음), `config`(설정 오류), `unknown`(기타)
+- 네 필드는 수집기 내부용이며 화면에 표시하지 않는다.
 - 실패하면 민감한 문구와 소음을 제외한 마지막 정상 기준본을 유지한다. 첫 성공 전에는 `lines`는 빈 배열, `n`은 0, `sha`는 빈 문자열이다.
 
 ## 변경 규칙
