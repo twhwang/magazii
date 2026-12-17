@@ -1,0 +1,22 @@
+name: Collector tests
+
+on:
+  pull_request:
+    paths:
+      - scripts/collect.py
+      - scripts/test_collect.py
+      - .github/workflows/test-collect.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline collector tests
+        run: python3 -m unittest discover -s scripts -p 'test_collect.py' -v
