@@ -57,7 +57,10 @@ data/shared/{changes,articles}.json    모든 판이 공유하는 기사(제도 
 `label` · `title`(줄바꿈은 `\n`) · `dek`(`{n}`은 의원 수로 치환) · `floors_interp`(편집자 해석 한 단락) · `floors_src[]` · `hours_src[]` · `trend{title,text,note}` · `memo{chosen,skipped,next}`. 모든 문자열은 일반 텍스트(HTML 불가).
 
 ### snap/state.json
-`date` · `sites{도메인:{who,lines[≤1500],n,sha}}`
+`date` · `sites{도메인:{who,lines[≤1500],n,sha,failures?,last_attempt?}}`
+
+- `failures`는 사이트별 연속 수집 실패 횟수(정수)로, 없으면 0으로 보고 성공 시 0으로 되돌린다. `last_attempt`는 같은 날 중복 요청과 중복 집계를 막기 위한 마지막 시도일(한국 시간 기준)이다. 두 필드는 수집기 내부용이며 화면에 표시하지 않는다.
+- 실패하면 민감한 문구와 소음을 제외한 마지막 정상 기준본을 유지한다. 첫 성공 전에는 `lines`는 빈 배열, `n`은 0, `sha`는 빈 문자열이다.
 
 ## 변경 규칙
 1. 필드 추가는 허용(기존 필드는 유지). 삭제·이름 변경은 금지.
